@@ -1,5 +1,5 @@
 export const MOODS = new Set(['calm', 'curious', 'cheerful', 'thoughtful', 'warm'])
-export const ALLOWED_ORIGINS = new Set(['https://arjun2066.github.io', 'http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175'])
+export const ALLOWED_ORIGINS = new Set(['https://arjun2066.github.io', 'https://gachaport-tan.vercel.app', 'http://localhost:5173', 'http://localhost:5174', 'http://localhost:5175'])
 export const LINK_WHITELIST = Object.freeze({
   github: { label: 'GitHub', href: 'https://github.com/Arjun2066' },
   leetcode: { label: 'LeetCode', href: 'https://leetcode.com/u/Arjunverma07/' },

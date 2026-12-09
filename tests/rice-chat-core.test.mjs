@@ -191,9 +191,10 @@ test('parses Retry-After as seconds or an HTTP date', () => {
   assert.equal(parseRetryAfter(new Date(base + 5000).toUTCString(), base), base + 5000)
 })
 
-test('CORS permits the Pages origin and all configured Vite fallback ports', () => {
+test('CORS permits the Pages and production Vercel origins plus all configured Vite fallback ports', () => {
   assert.deepEqual([...ALLOWED_ORIGINS].sort(), [
     'https://arjun2066.github.io',
+    'https://gachaport-tan.vercel.app',
     'http://localhost:5173',
     'http://localhost:5174',
     'http://localhost:5175',
