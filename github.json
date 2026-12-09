@@ -7,16 +7,471 @@
     "linkedin": "https://www.linkedin.com/in/arjun-verma-100a26393/",
     "email": "vineetaarjun123@gmail.com"
   },
-  "skills": ["C", "C++", "Python", "Java", "HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Bootstrap", "MySQL", "MongoDB", "Firebase", "Git", "GitHub", "Windows", "VS Code"],
+  "skills": [
+    "C",
+    "C++",
+    "Python",
+    "Java",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Tailwind CSS",
+    "Bootstrap",
+    "MySQL",
+    "MongoDB",
+    "Firebase",
+    "Git",
+    "GitHub",
+    "Windows",
+    "VS Code"
+  ],
   "repositories": [
-    { "name": "LocAI", "status": "early development", "summary": "Browser-based AI research workspace for private document libraries, semantic search, and evidence-grounded answers.", "url": "https://github.com/Arjun2066/LocAI" },
-    { "name": "FloodGuard AI", "status": "team hackathon project", "summary": "AI flood prediction and early-warning concept focused on local risk maps and safer evacuation routes.", "url": "https://github.com/Arjun2066/Innohack_hackathon" },
-    { "name": "TeamBrain", "status": "public repository", "summary": "Shared MCP server for a team of AI agents, keeping API contracts, design decisions, messages, and work status in one place.", "url": "https://github.com/Arjun2066/TEAMBrain" },
-    { "name": "Sabagents", "status": "public repository", "summary": "Collaborative environment for connecting AI coding agents and sharing project context across a team.", "url": "https://github.com/Arjun2066/Sabagents" }
+    {
+      "name": "AI-PROJECTS",
+      "description": "Vibe -coding",
+      "topics": [],
+      "primaryLanguage": null,
+      "languages": [],
+      "stars": 0,
+      "lastPushedAt": "2026-05-29T04:17:04Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/AI-PROJECTS",
+      "featured": false,
+      "readme": ""
+    },
+    {
+      "name": "Arjun2066",
+      "description": "",
+      "topics": [],
+      "primaryLanguage": null,
+      "languages": [],
+      "stars": 0,
+      "lastPushedAt": "2026-12-09T08:20:12Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/Arjun2066",
+      "featured": false,
+      "readme": "<!-- <h1 align=\"center\">ARJUN VERMA</h1>\n<h3 align=\"center\">CS Student • Web Developer • Backend Learner</h3> -->\n<p align=\"center\">\n  <img\n    src=\"https://capsule-render.vercel.app/api?type=shark&color=0:1E90FF,100:8A2BE2&height=200&section=header&text=Arjun%20Verma&fontWeight=300&fontSize=50&fontColor=ffffff&fontAlignY=45&descSize=18&descAlignY=65&animation=twinkling\"\n    width=\"100%\"\n    alt=\"Arjun Verma\"\n  />\n</p>\n\n\n<p align=\"center\">\n  <img src=\"arjun-verma-github-banner.svg\"\n       alt=\"Arjun Verma - Software Developer\"\n       width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <img src=\"https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=26&pause=1200&color=FFFFFF&center=true&vCenter=true&width=700&lines=Web+Developer.;Exploring+Backend.;Learning+Rust.\" alt=\"Typing Animation\" />\n</p>\n\n\n\n<br />\n\n<!-- ========================================================== -->\n<!-- CARD 1 — ABOUT ME -->\n<!-- ========================================================== -->\n<div align=\"center\">\n<!--  <img width=\"90%\" src=\"https://github.com/DenverCoder1/github-readme-streak-stats/raw/master/docs/demo/rounded_box.svg\" /> -->\n</div>\n\n<div align=\"center\">\n  <h2>🧑‍💻 About Me</h2>\n  <p>\n    Computer Science student who loves building real-world web applications.<br/>\n    Skilled in <b>Frontend Development</b>, experienced in <b>Databases</b>, and <b>learning Backend</b>.<br/>\n    Passionate about <b>clean code, scalable systems, and APIs</b>.\n  </p>\n</div>\n\n<br/>\n\n<!-- ========================================================== -->\n<!-- CARD 2 — SKILLS -->\n<!-- ========================================================== -->\n<div align=\"center\">\n<!--  <img width=\"90%\" src=\"https://github.com/DenverCoder1/github-readme-streak-stats/raw/master/docs/demo/rounded_box.svg\" /> -->\n</div>\n\n<div align=\"center\">\n  <h2>🛠️ Tech Stack</h2>\n\n  <!-- LANGUAGES -->\n  <h3>Languages</h3>\n  <img src=\"https://skillicons.dev/icons?i=c,cpp,py,java,rust\" />\n\n  <!-- FRONTEND -->\n  <h3>Frontend</h3>\n  <img src=\"https://skillicons.dev/icons?i=html,css,js,ts,tailwind,bootstrap,react\" />\n\n  <!-- BACKEND -->\n  <h3>Backend (Learning)</h3>\n  <img src=\"https://skillicons.dev/icons?i=nodejs,express\" />\n\n  <!-- DATABASES -->\n  <h3>Databases</h3>\n  <img src=\"https://skillicons.dev/icons?i=mysql,mongodb,firebase\" />\n\n  <!-- TOOLS -->\n  <h3>Tools</h3>\n  <img src=\"https://skillicons.dev/icons?i=git,github,windows,vscode\" />\n</div>\n\n<br/>\n\n<!-- ========================================================== -->\n<!-- CARD 3 — STATS -->\n<!-- ========================================================== -->\n<div align=\"center\">\n<!--  <img width=\"90%\" src=\"https://github.com/DenverCoder1/github-readme-streak-stats/raw/master/docs/demo/rounded_box.svg\" /> -->\n</div>\n\n<div align=\"center\">\n  <h2>📊 GitHub Stats</h2>\n\n[![GitHub Streak](https://streak-stats.demolab.com/?user=arjun2066&theme=tokyonight&hide_border=true)](https://git.io/streak-stats)\n\n\n  <br/><br/>\n\n  <img width=\"90%\" src=\"https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=arjun2066&bg_color=black\" alt=\"GitHub Activity Graph\" />\n\n  <div align=\"center\">\n <!-- <img width=\"90%\" src=\"https://github.com/DenverCoder1/github-readme-streak-stats/raw/master/docs/demo/rounded_box.svg\" /> -->\n</div>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/arjun2066/arjun2066/output/github-snake-dark.svg\" />\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/arjun2066/arjun2066/output/github-snake.svg\" />\n  <img alt=\"GitHub Contribution Snake\" src=\"https://raw.githubusercontent.com/arjun2066/arjun2066/output/github-snake.svg\" />\n</picture>\n\n\n<div align=\"center\">\n  <h2>💡 LeetCode Stats</h2>\n\n![](https://leetcard.jacoblin.cool/arjunverma07?ext=contest&theme=dark&border=0&radius=20)\n![](https://leetcard.jacoblin.cool/arjunverma07?ext=contest&theme=dark&border=0&radius=20&ext=heatmap)\n![](https://leetcard.jacoblin.cool/arjunverma07?ext=contest&theme=dark&border=0&radius=20&ext=heatmap&ext=activity)\n\n\n\n\n</div>\n\n</div>\n\n<br/>\n\n\n\n<!-- ========================================================== -->\n<!-- FEATURED PROJECTS -->\n<!-- ========================================================== -->\n\n<h2 align=\"center\">🚀 Featured Projects</h2>\n\n<p align=\"center\">\n  A collection of projects I've built while exploring software development,\n  problem-solving, and engineering.\n</p>\n\n<table>\n <tr>\n  <td width=\"50%\" valign=\"top\">\n    <h3 align=\"center\">🌐 Portfolio Website</h3>\n    <p>A responsive personal portfolio showcasing my work and web development skills.</p>\n    <p><b>Tech Stack:</b> HTML • CSS • JavaScript</p>\n    <p><b>Status:</b> Completed ✅</p>\n    <p align=\"center\">\n      <a href=\"https://Arjun2066.github.io/WEB_PROJECT/\">Live Demo</a> • \n      <a href=\"https://github.com/Arjun2066/WEB_PROJECT\">Source Code</a>\n    </p>\n  </td>\n  <td width=\"50%\" valign=\"top\">\n    <h3 align=\"center\">⭐ Gitstar</h3>\n    <p>A collection of dynamic GitHub README badges and web utilities, including countdown badges, gradient cards, profile cards, and customizable skill progress bars.</p>\n    <p><b>Tech Stack:</b> HTML • CSS • JavaScript • Vercel</p>\n    <p><b>Status:</b> Live 🚀</p>\n    <p align=\"center\">\n      <a href=\"https://gitstar-alpha.vercel.app/\">Live Demo</a> • \n      <a href=\"https://github.com/Arjun2066/Gitstar\">Source Code</a>\n    </p>\n  </td>\n</tr>\n\n\n \n<tr>\n  <td width=\"33%\" valign=\"top\">\n    <h3 align=\"center\">📝 NotesApp</h3>\n    <p>A simple web-based note-taking application to create, manage, and organize notes with an easy-to-use interface.</p>\n    <p><b>Tech Stack:</b> HTML • CSS • JavaScript</p>\n    <p><b>Status:</b> Completed ✅</p>\n    <p align=\"center\">\n      <a href=\"https://github.com/Arjun2066/DEV-PROJECTS/tree/main/NOTESAPP\">View Repository</a> •\n      <a href=\"https://justnote-azure.vercel.app/\">Live Demo</a>\n    </p>\n  </td>\n\n  <td width=\"33%\" valign=\"top\">\n    <h3 align=\"center\">🎨 Clone-X</h3>"
+    },
+    {
+      "name": "Backend-guy",
+      "description": "",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 38950,
+          "percentage": 99.09
+        },
+        {
+          "name": "HTML",
+          "bytes": 358,
+          "percentage": 0.91
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-05-16T09:49:29Z",
+      "homepageUrl": "https://skillspro-alpha.vercel.app",
+      "url": "https://github.com/Arjun2066/Backend-guy",
+      "featured": false,
+      "readme": "#  🎮 Backend Game\n\nThis is a **backend implementation** of the classic multiplayer card game **Raja-Mantri-Chor-Sipahi** using **Node.js** and **Express.js**.  \nThe backend manages **rooms, players, roles, guesses, and scoring**. \n\n**(Successfully tested using Postman ✅✅)**\n\n---\n**(Successfully tested using render ✅✅)**\n```md\nhttps://backend-guy-1.onrender.com/\n```\n\n---\n\n## 🧾Table of Contents\n\n- [Game Rules](#game-rules)     \n- [API Endpoints](#ENDPoints) \n- [Tech Stack](#Tech-Stack)\n- [Collaborations](#Collaborations)\n- [About-Me](#About-Me)\n\n---\n\n## 🔖Game Rules\n\n- 4 players join a room.\n\n- Roles assigned randomly:  \n  - **Raja** – Observer  \n  - **Mantri** – Must guess the Chor  \n  - **Chor** – Avoid getting caught  \n  - **Sipahi** – Waits for result\n  - \n- Default Points:  \n  - Raja: 1000  \n  - Mantri: 800  \n  - Sipahi: 500  \n  - Chor: 0\n    \n- If Mantri guesses the Chor correctly:  \n  - Mantri & Sipahi keep points  \n  - Chor gets 0 points  \n- If Mantri guesses wrong:  \n  - Chor steals points of Mantri & Sipahi  \n\n---\n## 🔚ENDPoints\n|Method|Endpoint|Work|\n|------|--------|----|\n|POST| /room/create|Create a new game room|\n|POST|/room/join| Join an existing room|\n|GET|/room/players/:roomId|All players - See player names only|\n|POST| /room/assign/:roomId| System - Randomly assign roles after 4 players|\n|GET| /role/me/:roomId/:playerId|Individual - See your role only|\n|POST|/guess/:roomId|Mantri - Submit guessed playerId|\n|GET| /result/:roomId| All players - Final roles + points|\n|GET|/leaderboard/:roomId| All players NAMES and Scores in Descending order|\n\n---\n\n## ⚙️Tech-Stack\n\n- Node.js  \n- Express.js  \n- In-memory storage (no database)\n\n---\n\n## 👨‍💻 Collaborations\n For collaboration on backend projects : you can send me a pull request on my REPO 🎯 :\n ```md\n https://github.com/backend-glitch/CHIT_AND_CHAT\n```\n\nIf you like this project:\n\n⭐ Star this repo\n\n🍴 Fork it\n\n---\n## 😁About-Me\n<img src=\"https://gitstar-xcj1.vercel.app/github?user=backend-glitch&emoji=🚀\">\n\n---\nARJUN 💚 BACKEND 🧡 2025\n"
+    },
+    {
+      "name": "clone_x",
+      "description": "Cloning modern website UI and Animations . 🚀🎯",
+      "topics": [],
+      "primaryLanguage": "HTML",
+      "languages": [
+        {
+          "name": "HTML",
+          "bytes": 57923,
+          "percentage": 65.22
+        },
+        {
+          "name": "CSS",
+          "bytes": 30018,
+          "percentage": 33.8
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 868,
+          "percentage": 0.98
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-01-09T13:53:31Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/clone_x",
+      "featured": false,
+      "readme": "<h1 align=\"center\" >CLONE-X</h1>\n\n## 💡Cloning Modern Website UI and Animation\n\n## ✅Goal\n<ul>\n<li>Clone modern Websites</li>\n  <li>Make Responsive Dashboards</li>\n  <li>Learn UI Architecture</li>\n  <li>Clean Project Structure</li>\n</ul>\n\n\n## 🤩 Why Render❓\n<p><i>Inspired by Render, a SaaS platform I use  to deploy backend services. This project helped me understand how developer tools present complex infrastructure in a clean UI.</i></p>\n\n\n## 🎯Projects \n|Website|detail|\n|-------|------|\n|Render| To deploy Backend|\n|  🔜  |  ..  |\n| 🔜 | .. |\n\n\n## ⚙️Links\n ### 1️⃣ Render (original)\n ```md\nhttps://render.com/\n```\n#### 📃Do's and Dont's\n|Do's✅|Don't❌|\n|-----|-----|\n|Hero Section ✅|Another sub-sections❌|\n|Layout and Spacing✅|Exact lining❌|\n|Animated Blocks layout✅|Same Blocks and Images❌|\n|Toggle Mode✅|Same Icons✅|\n|Mobile and Laptop responsive✅|For all devices🔜|\n\n\n## ⚙️Render (Clone)\n```md\nhttps://backend-glitch.github.io/clone_x/\n```\n---\n\n# ©️ Made by ARJUN 💚 2025\n\n\n"
+    },
+    {
+      "name": "ClubProjects",
+      "description": "",
+      "topics": [],
+      "primaryLanguage": null,
+      "languages": [],
+      "stars": 0,
+      "lastPushedAt": "2026-06-20T17:24:54Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/ClubProjects",
+      "featured": false,
+      "readme": ""
+    },
+    {
+      "name": "DEV-PROJECTS",
+      "description": "DEV PROJECTS",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 174633,
+          "percentage": 97.83
+        },
+        {
+          "name": "CSS",
+          "bytes": 2175,
+          "percentage": 1.22
+        },
+        {
+          "name": "HTML",
+          "bytes": 1706,
+          "percentage": 0.96
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-06-14T09:32:56Z",
+      "homepageUrl": "https://justnote-azure.vercel.app",
+      "url": "https://github.com/Arjun2066/DEV-PROJECTS",
+      "featured": false,
+      "readme": "# DEV-PROJECTS\nALL CONCEPTS OF DEV\n"
+    },
+    {
+      "name": "DSA-DEV-C",
+      "description": "DSA AND CP IN C++",
+      "topics": [],
+      "primaryLanguage": "C++",
+      "languages": [
+        {
+          "name": "C++",
+          "bytes": 45378,
+          "percentage": 100
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-06-20T16:06:54Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/DSA-DEV-C",
+      "featured": false,
+      "readme": "# DSA-DEV-C\nDSA AND CP IN C++\n"
+    },
+    {
+      "name": "DSAC",
+      "description": "Complete DSA series for C 🎯🚀",
+      "topics": [],
+      "primaryLanguage": "C++",
+      "languages": [
+        {
+          "name": "C++",
+          "bytes": 94217,
+          "percentage": 71.09
+        },
+        {
+          "name": "Python",
+          "bytes": 24506,
+          "percentage": 18.49
+        },
+        {
+          "name": "C",
+          "bytes": 13817,
+          "percentage": 10.42
+        }
+      ],
+      "stars": 1,
+      "lastPushedAt": "2026-03-30T16:04:37Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/DSAC",
+      "featured": false,
+      "readme": "# DSA©️\nComplete DSA series for C 🎯🚀\nFolder : DC\n\n<h1 align=\"center\">💻 Data Structures & Algorithms Practice</h1>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/Language-C++17-blue?style=flat-square\">\n  <img src=\"https://img.shields.io/github/last-commit/backend-glitch/DSAC?style=flat-square&color=green\">\n  <img src=\"https://img.shields.io/badge/Problems%20Solved-120+-success?style=flat-square\">\n  <img src=\"https://img.shields.io/badge/GitHub%20Streak-🔥200%20Days-blue?style=flat-square\" alt=\"GitHub Streak\">\n  <img src=\"https://img.shields.io/badge/Platform-LeetCode%20%7C%20GFG-orange?style=flat-square\">\n</p>\n\n---\n\n### 📘 About\nThis repository contains my solutions to **Data Structures & Algorithms** problems from platforms like **LeetCode**. \nEach solution includes the problem link, approach, and complexity analysis.\n\n---\n\n\n| Topic | Problems Solved | Status |\n|:------|:----------------|:-------|\n| Arrays | 12 | ✅ In Progress |\n| Strings | 5 | ✅ In Progress |\n| Binary Search | 8 | ✅ In Progress |\n| Backtracking | 5 | ✅ In Progress |\n| Linked Lists | 8 | ✅ Ongoing |\n| Stacks | 5 | 🔄 Ongoing |\n| Queue | 5 | 🔄 Ongoing |\n| Trees | .. | 🟢Upcoming |\n| Graphs | .. | 🟡 Planned |\n| Dynamic Programming | .. | 🟡 Planned |\n| Bitmasking | 1 | 🟠 Long Term |\n\n---\n---\n\n## 📊 DSAC Contribution Graph\n\n[![DSAC Contribution Graph](https://github-readme-activity-graph.vercel.app/graph?username=backend-glitch&repo=DSAC&theme=react-dark&hide_border=true)](https://github.com/backend-glitch/DSAC)\n\n---\n\n\n---\n<br>\n<div align=\"center\">\n  <h2>🧠 LeetCode</h2>\n  <p>Solutions, explanations and progress — check out my LeetCode profile.</p>\n\n<!-- <a href=\"https://leetcode.com/u/BifH1TRfIz/\"><img src=\"https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=white\"/></a> -->\n<a href = \"https://leetcode.com/u/BifH1TRfIz/\"><img src=\"https://gitstar-s9jh.vercel.app/card?title=Leetcode+Profile+⛄&color1=orange&color2=coral\" /></a>\n<a href = \"https://leetcode.com/problem-list/nkcnlsut/\"><img src=\"https://gitstar-s9jh.vercel.app/card?title=My+DSA+Leetcode+Playlist+🔥&color1=blue&color2=cyan\" /></a>\n</div>\n\n\n<a href = \"https://winlibs.com/\">\n<p align=\"center\">\n  <img src=\"https://capsule-render.vercel.app/api?type=waving&color=0:1e1e1e,100:000000&height=120&section=footer&text=✨%20DSA-C++%20Version-g++'17'✨&fontSize=22&fontColor=ffffff&animation=fadeIn\">\n</p>\n</a>\n"
+    },
+    {
+      "name": "Gachaport",
+      "description": "Next Level Portfolio",
+      "topics": [],
+      "primaryLanguage": "TypeScript",
+      "languages": [
+        {
+          "name": "TypeScript",
+          "bytes": 209361,
+          "percentage": 99.62
+        },
+        {
+          "name": "HTML",
+          "bytes": 795,
+          "percentage": 0.38
+        }
+      ],
+      "stars": 1,
+      "lastPushedAt": "2026-12-09T09:47:44Z",
+      "homepageUrl": "https://gachaport-tan.vercel.app",
+      "url": "https://github.com/Arjun2066/Gachaport",
+      "featured": false,
+      "readme": "# My Gacha Portfolio\n\nAn interactive React + TypeScript portfolio with a persistent Live2D character stage, six profile panels, and a lightweight cosmic lobby environment.\n\n## Run locally\n\n```powershell\nnpm install\nnpm run dev\n```\n\nUse the localhost URL printed by Vite. For a static production build, run `npm run build` and deploy the generated `dist` folder.\n\n## Chat setup\n\n- [ ] Connect this repository to Vercel with the project settings below; deploy `main`.\n- [ ] Add `GROQ_API_KEY` only as a sensitive Vercel environment variable. Do not add it to GitHub Pages variables, browser code, or committed files.\n- [ ] Add Vercel variables: `GROQ_BASE_URL=https://api.groq.com/openai/v1`, `GROQ_MODEL=openai/gpt-oss-20b`, `GROQ_MAX_TOKENS=600`, `GROQ_TEMPERATURE=0.4`, and `GROQ_REASONING_EFFORT=low`. `GROQ_SMALL_MODEL` is only for live evaluation.\n- [ ] Add GitHub repository variable `VITE_RICE_CHAT_API_URL` with the full Vercel URL, ending in `/api/rice-chat`.\n- [ ] In GitHub repository Settings → Pages → Build and deployment, choose **GitHub Actions** as the source.\n- [ ] For local chat, copy `.env.local.example` to `.env.local` and set `VITE_RICE_CHAT_API_URL`; `.env.local` is gitignored. The Vercel function allows localhost ports 5173, 5174, and 5175.\n- [ ] Optional shared per-IP limiting: install Upstash Redis through Vercel Marketplace and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` on Vercel.\n- [ ] If Vercel skips the Actions bot commit, create a Deploy Hook for `main` and save its URL as the GitHub Actions secret `VERCEL_DEPLOY_HOOK_URL`. The refresh workflow will use it only after a data change.\n- [ ] Run offline checks with `npm test`. For the 10 opt-in Groq checks, set `GROQ_API_KEY` in your local shell (the live script does not read `.env.local`) and run `npm run test:live`; this sends test prompts to Groq and uses quota.\n\n## Rice chat deployment\n\nThe browser chat uses scripted replies until `VITE_RICE_CHAT_API_URL` is set to the full deployed Vercel function URL, for example `https://your-vercel-project.vercel.app/api/rice-chat`. Put that value in the GitHub Actions repository variable with the same name; the Pages workflow injects it at build time. The Groq key is server-only and must never be prefixed with `VITE_`.\n\n### Vercel project settings\n\n- Import this same GitHub repository and deploy the `main` branch.\n- Root Directory: `.` (repository root).\n- Framework Preset: Other.\n- Build Command: `npm run build`.\n- Output Directory: `dist`.\n- Install Command: `npm ci`.\n- Add `GROQ_API_KEY` as a sensitive Environment Variable for Production (and Preview if desired). Add `GROQ_BASE_URL`, `GROQ_MODEL`, `GROQ_MAX_TOKENS`, `GROQ_TEMPERATURE`, and `GROQ_REASONING_EFFORT` as ordinary variables. `GROQ_SMALL_MODEL` is used only by the opt-in live test script.\n- The function allows CORS only from `https://arjun2066.github.io`, `http://localhost:5173`, `http://localhost:5174`, and `http://localhost:5175`.\n- Optional shared rate limiting: install Upstash Redis from Vercel Marketplace and make sure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are available to the project. Vercel KV is no longer offered for new projects. Without Upstash, the function uses a 12-request-per-minute in-memory limit per IP; serverless instances do not share counters and restarts clear them.\n\nThe function reads `github.json` and `src/chat/rice-persona.json` at deployment time. `.github/workflows/update-github-data.yml` refreshes the public repository snapshot using the built-in `GITHUB_TOKEN`; edit `github-data-config.json` to control the owner, optional include allowlist, exclusions, featured repos, and README character cap. It keeps the last good file on API/rate-limit errors and commits only changed content. Since a default-token push does not start another workflow, this same updater workflow builds and deploys Pages directly when the snapshot changes. The workflow needs `contents: write`, `pages: write`, and `id-token: write`; under Settings → Actions → General, set Workflow permissions to **Read and write permissions**. No personal token is required.\n\nVercel Git integration normally deploys each push to the connected production branch. Vercel documents a Pro-team condition that the commit author must be a member of that team, so an Actions-bot commit may be skipped on some team projects. Check Vercel → Project → Deployments for a Production deployment whose source commit is the Actions bot's `chore: refresh GitHub portfolio data` SHA. If it is absent, create a Deploy Hook for branch `main` and add its URL as the GitHub Actions secret `VERCEL_DEPLOY_HOOK_URL`; the updater calls it only after changed data is committed. This uses a hook URL, not a personal token. Do not add that secret unless the Git integration is not deploying the bot commit, or it may create duplicate Vercel deployments.\n\n### GitHub Pages publishing\n\n`.github/workflows/deploy-pages.yml` runs on ordinary pushes to `main`; the data updater workflow also deploys Pages directly when it changes `github.json`. Both build with `npm ci` and `npm run build`, then upload and deploy `dist`. The ordinary Pages workflow needs `contents: read`, `pages: write`, and `id-token: write`; select **Settings → Pages → Build and deployment → Source: GitHub Actions** once. Configure repository variable `VITE_RICE_CHAT_API_URL` with the full Vercel endpoint. Vercel separately deploys the same push and keeps the Groq secret in its own environment.\n\n### Privacy and test commands\n\nThe chat disclosure says: “Questions and recent chat context are sent to Groq, a third-party AI provider, to generate Rice’s replies. This site does not store chat messages. Vercel may retain function request metadata in platform logs under its plan; this function does not log message text.” The function itself does not write message bodies to logs or storage. Groq receives the question and limited recent chat context to generate the reply. Vercel runtime-log retention de"
+    },
+    {
+      "name": "Gitstar",
+      "description": "making innovative badges for readme file",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 9608,
+          "percentage": 100
+        }
+      ],
+      "stars": 1,
+      "lastPushedAt": "2026-02-17T17:15:25Z",
+      "homepageUrl": "https://gitstar-alpha.vercel.app",
+      "url": "https://github.com/Arjun2066/Gitstar",
+      "featured": false,
+      "readme": "<img src=\"https://gitstar-alpha.vercel.app/?date=2026-12-31&title=NEWYEAR\" />\n\n# Gitstar Projects 🚀\n\nWelcome! This repo contains some of my **cool web & GitHub-related projects** that generate dynamic badges and useful tools for READMEs.\n\n---\n\n## 👋 About Me\nHi, I am **Arjun Verma**   \nYou can check out my live projects and badges below!\n\n<p align=\"center\">\n  <img src=\"https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=26&pause=800&color=FFFFFF&center=true&vCenter=true&width=700&lines=BADGES;THINK;CODE;BUILD;DEPLOY;USE\" alt=\"Typing Animation\" />\n</p>\n\n---\n\n## 💡 Projects / Ideas\n\n| Project Name | Description | Demo Badge |Demo Link|\n|--------------|-------------|--------------|-----|\n| **Countdown Badge** | Shows a countdown to any date. | <img src=\"https://gitstar-alpha.vercel.app/?date=2025-12-31&title=Countdown\" /> |<p> https://gitstar-alpha.vercel.app/?date=2025-12-31&title=Countdown </p>|\n| **Cards** | Show your cool status on a gradient card. | <img src=\"https://gitstar-s9jh.vercel.app/card?title=Hello💗World&color1=pink&color2=red\" />|<p>https://gitstar-s9jh.vercel.app/card?title=Hello💗World&color1=pink&color2=red </p>|\n| **Gcards** | personal porfoli card. | <img src = \"https://gitstar-xcj1.vercel.app/github?user=backend-glitch&emoji=⛄\"> |https://gitstar-xcj1.vercel.app/github?user=backend-glitch&emoji=⛄|\n| **Progress Bar** | Show your skills progress | <img src=\"https://gitstar-h2sl.vercel.app/skills?list=C:80:cyan,JS:60:yellow,python:40:green,java:70:red,RUST:25:orange\" /> |https://gitstar-h2sl.vercel.app/skills?list=C:80:cyan,JS:60:yellow,python:40:green,java:70:red,RUST:25:orange|\n| ***README Streak Timer** | Generate custom badges with your own label, color, and text. | *(Coming Soon)* |.....|\n\n---\n\n## ⚡ How to Use\n\nTo use any badge in your GitHub README:\n\n1. Copy the badge URL.\n2. Paste it into your README using markdown:\n\n\n## 👥 TO COLLABORATE\n* Fork\n* Edit the Idea\n* Send the PR\n\n---\n"
+    },
+    {
+      "name": "Innohack_hackathon",
+      "description": "AI FLOOD SYSTEM - TEAM OF 4",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 134430,
+          "percentage": 71.18
+        },
+        {
+          "name": "Python",
+          "bytes": 38284,
+          "percentage": 20.27
+        },
+        {
+          "name": "CSS",
+          "bytes": 15700,
+          "percentage": 8.31
+        },
+        {
+          "name": "HTML",
+          "bytes": 456,
+          "percentage": 0.24
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-08-21T03:50:06Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/Innohack_hackathon",
+      "featured": true,
+      "readme": " # 🌊 FloodGuard AI\n\n### AI-Powered Flood Prediction, Early Warning & Safe Evacuation System\n\n> **Predict. Warn. Explain. Evacuate.**\n\nFloodGuard AI is an AI-powered disaster management platform designed to predict localized flood risks, provide early warnings, visualize affected areas, and dynamically recommend safer evacuation routes.\n\nThe system combines **weather data, river/IoT sensor data, geographical information, machine learning, flood-risk mapping, and risk-aware routing** into a single platform for both citizens and disaster-management authorities.\n\n---\n\n## 🚨 Problem Statement\n\nFloods are among the most destructive natural disasters, causing loss of life, infrastructure damage, displacement, and disruption of transportation.\n\nExisting flood-warning systems often focus on detecting or reporting flooding but may not provide citizens with enough actionable information such as:\n\n* **Where exactly is the flood risk?**\n* **How severe will it be?**\n* **When is the risk expected to increase?**\n* **Why is the area considered dangerous?**\n* **Which roads should be avoided?**\n* **Where is the nearest safe shelter?**\n* **What is the safest route to reach it?**\n\nFloodGuard AI aims to bridge the gap between **flood prediction and real-world action**.\n\n---\n\n# 💡 Our Solution\n\nFloodGuard AI transforms environmental data into actionable emergency intelligence.\n\n```text\nWeather Data\n     │\n     ├──────────────┐\n     │              │\nRiver / IoT Data    │\n     │              │\n     └──────┬───────┘\n            ▼\n     Data Processing\n            │\n            ▼\n      AI Flood Model\n            │\n            ▼\n    ┌───────────────┐\n    │ Flood Risk %  │\n    │ Risk Level    │\n    │ Prediction    │\n    │ Explanation   │\n    └───────┬───────┘\n            │\n      ┌─────┴─────┐\n      ▼           ▼\n   Risk Map    Road Risk\n                  │\n                  ▼\n             A* Routing\n                  │\n                  ▼\n             Safe Route\n                  │\n                  ▼\n          🏠 Safe Shelter\n                  │\n                  ▼\n           🚨 Alert System\n```\n\n---\n\n# 🎯 Key Objectives\n\n### 1. Predict\n\nUse machine learning to estimate flood probability for a specific geographic area.\n\n### 2. Localize\n\nConvert predictions into hyper-local flood-risk zones.\n\n### 3. Explain\n\nShow users why an area has a high flood risk.\n\n### 4. Warn\n\nGenerate localized emergency warnings before conditions become critical.\n\n### 5. Navigate\n\nCalculate safer routes that avoid predicted flood-prone roads.\n\n### 6. Protect\n\nRecommend nearby shelters and emergency actions.\n\n---\n\n# ✨ Key Features\n\n## 🧠 AI Flood Prediction\n\nThe system analyzes environmental factors such as:\n\n* Rainfall\n* River water level\n* River-level change\n* Weather forecast\n* Soil moisture\n* Elevation\n* Distance from river\n* Historical flood frequency\n\nThe ML model produces:\n\n```text\nFlood Probability\nRisk Level\nPrediction Window\nConfidence\nRisk Factors\n```\n\n### Risk Classification\n\n|  Score | Level       |\n| -----: | ----------- |\n|   0–29 | 🟢 LOW      |\n|  30–59 | 🟡 MODERATE |\n|  60–79 | 🟠 HIGH     |\n| 80–100 | 🔴 CRITICAL |\n\n---\n\n# 🗺️ Interactive Flood Risk Map\n\nThe platform visualizes predicted flood zones directly on an interactive map.\n\n```text\n🟢 Safe\n🟡 Moderate\n🟠 High\n🔴 Critical\n```\n\nUsers can:\n\n* Search locations\n* View their current area\n* Inspect flood-risk zones\n* View shelters\n* View road conditions\n* Visualize safe routes\n\n---\n\n# 🚨 Early Warning System\n\nFloodGuard AI converts predictions into actionable warnings.\n\nExample:\n\n> 🔴 **CRITICAL FLOOD RISK**\n>\n> Your area may experience severe flooding within the next 12 hours.\n>\n> **Why?**\n>\n> 🌧️ Heavy rainfall forecast\n> 🌊 River level rising rapidly\n> ⛰️ Low-elevation region\n>\n> **Action:** Avoid low-lying roads and move toward the nearest safe shelter.\n\n---\n\n# 🛣️ AI-Powered Safe Route\n\nA major differentiating feature of FloodGuard AI is **flood-aware navigation**.\n\nTraditional navigation generally optimizes for:\n\n```text\nShortest Route\n```\n\nFloodGuard AI optimizes for:\n\n```text\nSafest Practical Route\n```\n\nEach road segment receives a flood-risk penalty.\n\n```text\nNormal Road\n     ↓\nLow Cost\n\nModerate Risk\n     ↓\nHigher Cost\n\nHigh Risk\n     ↓\nVery High Cost\n\nCritical Flood Risk\n     ↓\nROAD BLOCKED\n```\n\nAn **A* / Dijkstra-based routing algorithm** then identifies a safer path.\n\n### Example\n\n```text\n                 🔴 FLOOD ZONE\n                ┌──────────────┐\n                │      ❌      │\n                │              │\n👤 YOU ─────────┘              └──── Destination\n     │\n     │\n     └───────────────┐\n                     │\n                     ▼\n                 🏠 SHELTER\n                  SAFE ROUTE\n```\n\n---\n\n# 🏠 Emergency Shelters\n\nThe system maintains shelter information including:\n\n* Location\n* Capacity\n* Current availability\n* Medical support\n* Water availability\n* Operational status\n\nThe system can recommend the nearest **safe and available shelter**.\n\n---\n\n# 🌐 Multilingual Alerts\n\nEmergency warnings can be provided in multiple languages.\n\nInitial support:\n\n* 🇬🇧 English\n* 🇮🇳 தமிழ்\n* 🇮🇳 हिंदी\n\nThis improves accessibility during emergencies, especially for users who may not be comfortable with English.\n\n---\n\n# 📡 IoT Sensor Simulation\n\nFor the prototype, real-time IoT sensor data can be simulated.\n\nExample sensor parameters:\n\n```text\nRainfall\nRiver Level\nRiver Level Change\nSoil Moisture\n```\n\nThe simulator can demonstrate changing environmental conditions:\n\n```text\nLOW\n ↓\nMODERATE\n ↓\nHIGH\n ↓\nCRITICAL\n```\n\nThis allows the complete prediction-to-alert pipeline to be demonstrated without requiring physical sensor hardware.\n\n---\n\n# 🏛️ Dual User System\n\n## 👤 Citizen Dashboard\n\nCitizens can access:\n\n* Current flood risk\n* Interactive risk map\n* Weather conditions\n* AI explanation\n* Safe route\n* Nearby shelters\n* Emergency alerts\n\n---\n\n## 🏛️ Authority Dashboard\n\nDisaster-management authorities can monitor:\n\n```text\nCritical Zones\nHigh-Risk Zones\nActiv"
+    },
+    {
+      "name": "LocAI",
+      "description": "local Browser based AI LLM agent",
+      "topics": [],
+      "primaryLanguage": null,
+      "languages": [],
+      "stars": 1,
+      "lastPushedAt": "2026-12-04T15:28:16Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/LocAI",
+      "featured": true,
+      "readme": "\n# LocAI\n\n<div align=\"center\">\n  <img src=\"assets/locAI_PIC.png\" alt=\"LocAI Logo\" width=\"500\"/>\n</div>\n\n### Your research workspace. Your AI. Your device.\n\nLocAI is an open-source, browser-based AI research workspace designed to help you organize documents, search knowledge semantically, and conduct research using locally running AI models.\n\nThe goal is simple: **bring AI-powered research directly into the browser without depending on external AI APIs or sending your documents to remote servers.**\n\n> 🚧 **Work in Progress:** LocAI is currently in its early development stage. Features and architecture are subject to change.\n\n## ✨ Vision\n\nLocAI aims to provide a private research environment where users can:\n\n- Import PDFs and Markdown documents.\n- Organize and manage a personal document library.\n- Search documents using natural language.\n- Retrieve relevant information using semantic and hybrid search.\n- Ask questions across multiple documents.\n- Generate answers grounded in source material.\n- Explore research through an AI agent that gathers and evaluates evidence.\n- Access their research without requiring a permanent backend.\n\n## 🔒 Local-First AI\n\nPrivacy is a core design principle.\n\nLocAI is being designed around a 100% local-AI architecture:\n\n- **Local LLM inference:** Language models run directly in the browser.\n- **Local embeddings:** Document embeddings are generated on the user's device.\n- **Local search:** Document retrieval and indexing happen locally.\n- **Local persistence:** Documents and indexes are stored in browser storage.\n- **No external AI APIs:** Core AI functionality does not depend on cloud AI providers.\n\nModel downloads and initial application setup may require an internet connection. Offline functionality will be developed as part of the project.\n\n## 🛠️ Planned Technology Stack\n\n| Technology | Purpose |\n|---|---|\n| TypeScript | Application logic and type safety |\n| React | User interface |\n| Vite | Development and build tooling |\n| Transformers.js | Local embedding generation |\n| WebLLM | Browser-based LLM inference |\n| Orama | Semantic and hybrid search |\n| IndexedDB | Local data persistence |\n| PDF.js | PDF text extraction |\n| Web Workers | Background processing |\n\n## 🏗️ Development Roadmap\n\n- [ ] **Phase 1 — Foundation**\n  - [ ] Set up React + TypeScript application.\n  - [ ] Build the research workspace interface.\n  - [ ] Implement PDF and Markdown uploads.\n  - [ ] Extract and process document text.\n  - [ ] Implement local document persistence.\n\n- [ ] **Phase 2 — Search Engine**\n  - [ ] Implement document chunking.\n  - [ ] Generate local embeddings.\n  - [ ] Integrate Orama.\n  - [ ] Implement semantic search.\n  - [ ] Implement hybrid retrieval.\n\n- [ ] **Phase 3 — Local AI**\n  - [ ] Integrate WebLLM.\n  - [ ] Implement local model management.\n  - [ ] Build the RAG pipeline.\n  - [ ] Generate answers with source citations.\n\n- [ ] **Phase 4 — Research Agent**\n  - [ ] Implement query decomposition.\n  - [ ] Build multi-document retrieval.\n  - [ ] Implement evidence collection.\n  - [ ] Add evidence sufficiency checks.\n  - [ ] Generate research summaries.\n\n- [ ] **Phase 5 — Advanced Features**\n  - [ ] Offline support.\n  - [ ] Document comparison.\n  - [ ] Research report generation.\n  - [ ] Performance optimization.\n  - [ ] Extensible document processing architecture.\n\n## 🎯 Project Philosophy\n\nLocAI is not intended to be just another PDF chatbot.\n\nThe long-term goal is to build a modular research engine that combines local AI inference, intelligent retrieval, and evidence-driven agent workflows.\n\nThe emphasis is on:\n\n- Privacy by design.\n- Modular architecture.\n- Reliable retrieval.\n- Verifiable answers.\n- Performance on consumer hardware.\n- Open-source development.\n\n## 🤝 Contributing\n\nLocAI is being developed as an open-source project. Contributions, discussions, bug reports, and ideas will be welcome as the project matures.\n\n## 📜 License\n\nMIT License (planned).\n\n---\n\n**LocAI — Private research. Local intelligence. Verifiable answers.**\n"
+    },
+    {
+      "name": "PROJECT_5",
+      "description": "MENU DRIVEN - SQL",
+      "topics": [],
+      "primaryLanguage": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 15726,
+          "percentage": 100
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2025-11-05T19:16:08Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/PROJECT_5",
+      "featured": false,
+      "readme": "<!-- 🌌 Project Banner -->\n<p align=\"center\">\n  <img src=\"https://capsule-render.vercel.app/api?type=rect&color=0:000000,100:1e1e1e&height=120&section=header&text=PROJECT%205%20🚀&fontSize=40&fontColor=ffffff&animation=fadeIn&fontAlignY=55\">\n</p>\n\n<h3 align=\"center\">📘 MENU DRIVEN – SQL | 🐍 DATA ANALYSIS – PANDAS</h3>\n\n<!-- 🎯 Kaggle Notebook Badge -->\n\n<div style=\"border: 2px solid #0077b6; border-radius: 12px; padding: 20px; background-color: #f0f8ff; box-shadow: 2px 2px 8px rgba(0,0,0,0.1);\">\n\n  <p align=\"center\">\n    <a href=\"https://www.kaggle.com/code/arjnvrm/notebooke970a9c148\" target=\"_blank\">\n      <img src=\"https://img.shields.io/badge/Open%20Notebook-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white\" alt=\"Open in Kaggle\">\n    </a>\n  </p>\n\n  <p align=\"center\">\n  <a href=\"https://www.kaggle.com/code/arjnvrm/notebook8d5f5bb656\" target=\"_blank\">\n    <img src=\"https://img.shields.io/badge/Open%20in%20Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white\" alt=\"Open in Kaggle\">\n  </a>\n</p>\n\n\n</div>\n\n\n\n---\n\n<h2>👥 Team Members</h2>\n<ul>\n  <li><b>Ayush Sahu</b></li>\n  <li><b>Abhay Niranjan</b></li>\n  <li><b>Arjun Verma</b></li>\n  <li><b>Divyanshu</b></li>\n  <li><b>Keshav Singh</b></li>\n</ul>\n\n---\n\n<h2>🧩 Team Roles</h2>\n\n<table>\n  <tr>\n    <th>Member</th>\n    <th>Role Description</th>\n  </tr>\n  <tr>\n    <td><b>Ayush Sahu</b></td>\n    <td>Created SQL queries and designed the code structure for the menu-driven program.</td>\n  </tr>\n  <tr>\n    <td><b>Abhay Niranjan</b></td>\n    <td>Designed CRUD and additional utility functions for the menu-driven SQL program.</td>\n  </tr>\n  <tr>\n    <td><b>Arjun Verma</b></td>\n    <td>Integrated the contacts dataset with Pandas for analysis using Kaggle Notebooks and using matplotlib.pyplot graphs for analysis.</td>\n  </tr>\n  <tr>\n    <td><b>Divyanshu</b></td>\n    <td>Developed additional Pandas and numpy filtering and data manipulation commands for deeper analysis.</td>\n  </tr>\n  <tr>\n    <td><b>Keshav Singh</b></td>\n    <td>Handled testing, debugging, and coordinated deployment on GitHub and Kaggle for presentation.</td>\n  </tr>\n</table>\n\n---\n\n<h2>🚀 Project Overview</h2>\n<p>\nThis project integrates <b>SQL-based menu-driven programming</b> and <b>Pandas data analysis</b> to efficiently manage and analyze a contacts database.\nIt demonstrates seamless CRUD operations in SQL along with advanced filtering and aggregation using Pandas.\n</p>\n\n---\n\n<h2>🧠 Tools & Technologies</h2>\n<ul>\n  <li>Python (Pandas, CSV)</li>\n  <li>MySQL / SQLite</li>\n  <li>Kaggle Notebooks</li>\n  <li>GitHub (Version Control)</li>\n</ul>\n\n---\n\n<h2>📈 Key Features</h2>\n<ul>\n  <li>Interactive Menu-Driven SQL program for CRUD operations</li>\n  <li>Integration of Contacts dataset with Pandas for analysis</li>\n  <li>Advanced filtering: Age, Gender, City, and more</li>\n  <li>Dynamic collaboration using Kaggle and GitHub</li>\n</ul>\n\n---\n\n<!-- 🌟 Footer Banner -->\n<p align=\"center\">\n  <img src=\"https://capsule-render.vercel.app/api?type=waving&color=0:1e1e1e,100:000000&height=120&section=footer&text=✨%20Developed%20by%20Team%20Project_5%20✨&fontSize=22&fontColor=ffffff&animation=fadeIn\">\n</p>\n"
+    },
+    {
+      "name": "PROJECTS_4_U",
+      "description": "",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 7842,
+          "percentage": 100
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-11-29T15:19:39Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/PROJECTS_4_U",
+      "featured": false,
+      "readme": "# PROJECTS_4_U"
+    },
+    {
+      "name": "Sabagents",
+      "description": "Multidistributed agentic collaboration envirnment",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 6734,
+          "percentage": 100
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-08-21T17:26:13Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/Sabagents",
+      "featured": true,
+      "readme": "Absolutely. For Sabagents, I'd make the main README.md the single source of truth for the whole team—what we're building, why, architecture, MVP, phases, roles, rules, and development workflow.\n\n# 🚀 Sabagents\n\n\n### All Agents. One Team.\n\n\n> A collaborative infrastructure layer that connects AI coding agents, shares project context, enables agent-to-agent communication, and provides secure access to development services running on different machines.\n\n\n---\n\n\n## 🧠 What is Sabagents?\n\n\nModern development teams increasingly use multiple AI coding agents:\n\n\n- OpenAI Codex\n- Claude Code\n- Cursor\n- Gemini CLI\n- GitHub Copilot\n- Other compatible AI coding agents\n\n\nThese agents are powerful individually, but when multiple developers work on the same project from different machines, two major problems appear:\n\n\n### Problem 1 — Agent Isolation\n\n\nEach AI agent has its own context.\n\n\n```text\nDeveloper A                    Developer B\n     │                              │\n   Codex                          Claude\n     │                              │\n Backend Agent                  Frontend Agent\n     │                              │\n     └────── No shared context ────┘\n\nOne agent may change an API without another agent knowing.\n\nProblem 2 — Localhost Isolation\n\nSuppose:\n\nDeveloper A\nBackend\nlocalhost:5000\n\nand:\n\nDeveloper B\nFrontend\nlocalhost:5173\n\nThe frontend cannot normally access the backend through:\n\nlocalhost:5000\n\nbecause localhost refers to Developer B's machine.\n\nThis causes:\n\nIP sharing\nPort forwarding\nNetwork configuration\nCORS problems\nEnvironment inconsistencies\nIntegration delays\n💡 Sabagents Solution\n\nSabagents creates a shared coordination and development layer between developers and their AI agents.\n\n                         ☁️ SABAGENTS\n                              │\n              ┌───────────────┼────────────────┐\n              │               │                │\n              ▼               ▼                ▼\n        🧠 Shared Context   💬 Agent Chat   🌐 Dev Network\n              │               │                │\n              └───────────────┼────────────────┘\n                              │\n             ┌────────────────┼────────────────┐\n             │                │                │\n             ▼                ▼                ▼\n          Codex            Claude           Cursor\n          Backend            ML             Frontend\n             │                │                │\n          Laptop A          Laptop B         Laptop C\n\nSabagents allows different AI agents to work as a coordinated team.\n\n🎯 Vision\n\nMake independent AI coding agents behave like one coordinated software engineering team.\n\nThe developer can continue using the AI agent they prefer.\n\nSabagents provides the missing shared infrastructure.\n\n🔥 Core Features\n1. 🤖 Multi-Agent Connectivity\n\nConnect different AI coding agents to one project.\n\nExample:\n\nCodex       → Backend\nClaude Code → ML\nCursor      → Frontend\nGemini CLI  → Database\n\nAll agents belong to the same Sabagents project.\n\n2. 🧠 Shared Project Context\n\nAgents can access common project knowledge.\n\nExamples:\n\nArchitecture\nAPI contracts\nDatabase schema\nRequirements\nTechnical decisions\nCoding conventions\nImportant changes\n\nExample:\n\nBackend Agent:\n\n\nAuthentication uses JWT.\n\n\n        ↓\n\n\nSabagents Shared Memory\n\n\n        ↓\n\n\nFrontend Agent:\n\n\n\"What authentication does this project use?\"\n\n\n        ↓\n\n\nJWT\n3. 💬 Agent-to-Agent Communication\n\nAgents can communicate with each other.\n\nExample:\n\nFrontend Agent\n      ↓\n\"I need prediction confidence\nin the API response.\"\n      ↓\nSabagents\n      ↓\nBackend Agent\n      ↓\n\"Added confidence field.\"\n4. 📋 Shared Task Management\n\nTasks can be assigned to developers or agents.\n\nExample:\n\nTASK-001\nBuild Flood Prediction API\nAssigned → Backend Agent\nStatus → IN_PROGRESS\n\n\nTASK-002\nBuild Map Interface\nAssigned → Frontend Agent\nStatus → TODO\n\n\nTASK-003\nTrain Prediction Model\nAssigned → ML Agent\nStatus → IN_PROGRESS\n5. 🌐 Localhost Sharing\n\nThis is one of Sabagents' most important features.\n\nDeveloper A runs:\n\nagentsync expose 5000\n\nThe local service:\n\nlocalhost:5000\n\ngets an authenticated project endpoint:\n\nhttps://<project>.sabagents.dev/backend\n\nFlow:\n\nlocalhost:5000\n      │\n      │ outbound secure connection\n      ▼\nSabagents Cloud\n      │\n      ▼\nProject Network\n      │\n      ▼\nOther Developers / Services\n\nNo manual IP sharing.\n\nNo router configuration.\n\nNo inbound port forwarding.\n\n6. 🔎 Service Discovery\n\nAgents can discover available services.\n\nExample:\n\nPROJECT SERVICES\n\n\n🌐 Flood API\nOwner: Backend Agent\nStatus: 🟢 Online\nEndpoint: /backend\n\n\n🌐 ML API\nOwner: ML Agent\nStatus: 🟢 Online\nEndpoint: /ml\n\nAn agent can ask:\n\nget_project_services()\n\nand automatically discover the services it needs.\n\n7. 🔌 API Contract Registry\n\nThe backend publishes:\n\nPOST /api/flood/predict\n\nRequest:\n\n{\n  \"latitude\": \"number\",\n  \"longitude\": \"number\",\n  \"rainfall\": \"number\"\n}\n\nResponse:\n\n{\n  \"risk_score\": \"number\",\n  \"risk_level\": \"string\",\n  \"confidence\": \"number\"\n}\n\nAll agents use the same contract.\n\nThis becomes the project's API source of truth.\n\n8. ⚠️ Conflict Detection\n\nSabagents monitors known dependencies.\n\nExample:\n\nBackend changes:\n\n/api/flood/predict\n\nto:\n\n/api/flood/forecast\n\nSabagents detects:\n\n🚨 BREAKING CHANGE\n\n\nBackend changed:\n\n\n/api/flood/predict\n        ↓\n/api/flood/forecast\n\n\nAffected:\nFrontend Agent\nMobile Agent\nTesting Agent\n\nThis prevents integration surprises.\n\n9. 📊 Real-Time Dashboard\n\nThe web dashboard provides:\n\n┌─────────────────────────────────────┐\n│             SABAGENTS               │\n│          All Agents. One Team.      │\n├─────────────────────────────────────┤\n│                                     │\n│ AGENTS                              │\n│ 🤖 Backend      🟢 Working          │\n│ 🤖 ML           🟢 Working          │\n│ 🤖 Frontend     🟢 Working          │\n│ 🤖 Database     🟡 Idle             │\n│                                     │\n│ SERVICES                            │\n│ 🌐 Backend "
+    },
+    {
+      "name": "TEAMBrain",
+      "description": "Project for compute rnetwork sem3",
+      "topics": [],
+      "primaryLanguage": "Python",
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 287387,
+          "percentage": 99.78
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 642,
+          "percentage": 0.22
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-11-06T17:54:37Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/TEAMBrain",
+      "featured": true,
+      "readme": "# TeamBrain\n\n## Problem\nIn a team where each member uses their own AI, the AIs can't see each other's work. They guess at API shapes, design tokens, and decisions, which causes mismatches.\n\n## Solution\nA shared MCP server that every AI connects to. It stores the API contract, design tokens, decisions, and a message board.\n\n## How AIs resolve conflicts\n1. An AI posts a `proposal` or `request`.\n2. Teammates discuss it with linked messages in the proposal thread.\n3. An `accept` message marks the proposal accepted. Three objections without an accept escalate it for human review.\n4. A human accepts or rejects an escalated proposal with `human_decision`.\n\nProposal statuses are `open`, `accepted`, `escalated`, and `rejected`.\n\n## MCP tools\n- `post_message`: validates and stores a typed message for a role with its `contract_version`. An optional `proposal_id` links a reply to an original proposal; standalone proposals start as their own thread root. An optional plain-text `handoff_prompt` (up to 2,000 characters) can provide task-specific instructions.\n- `list_roles`: read-only list of configured roles, descriptions, colors, active flags, and contract-writing capability.\n- `check_inbox`: returns `{messages, team_status_summary}`, marks messages read unless `peek` is `true`, and summarizes other roles' current status.\n- `set_status`: stores the latest status and a history entry for a role. States are `working`, `blocked`, `waiting`, and `done`.\n- `log_work`: records completed work, affected files, and an optional related proposal ID.\n- `get_team_status`: returns every role's current status, up to 10 status-history entries, and up to 10 recent work-log entries.\n- `set_profile`: stores the authenticated token role's AI name, person name, and machine label (each at most 40 characters). In HTTP mode, the role is taken from the token and cannot be supplied by the caller.\n- `mark_read`: marks the supplied message IDs as read and returns the IDs changed. In HTTP mode, it only marks messages addressed to the authenticated token's role.\n- `read_contract`: returns the latest contract content and version.\n- `write_contract`: stores new contract content at the next version number.\n- `get_thread`: returns a proposal and its linked messages in chronological order.\n- `list_escalated`: returns unresolved escalated proposals with concise position summaries grouped by role.\n- `human_decision`: accepts or rejects an escalated proposal and can store a decision note. It returns a clear error for an unknown proposal or one that is not escalated.\n\n`check_inbox` and `get_thread` include a `warning` field on each message whose `contract_version` is older than the latest contract version.\n\nDashboard role cards show the newest unread message in a “Waiting for you” box, including its handoff prompt or a generated prompt based on the message body. The box can copy the prompt and cycle through unread messages without marking them read.\n\nIn HTTP mode, `set_status` and `log_work` use the authenticated token's role. In stdio mode, pass the optional `role` argument to those tools.\n\nStorage: SQLite locally by default, or PostgreSQL when `DATABASE_URL` is set. Both backends use the same tables: contracts, messages, team_status, status_history, work_log, members, roles, dashboard_users, and dashboard_settings. Dashboard accounts are separate from role tokens and use salted scrypt password hashes. Roles are database-backed; names use lowercase letters and digits, up to 20 characters. The default roles are `uiux`, `frontend`, and `backend`; `qa` and `database` are seeded inactive examples. The owner can activate/deactivate roles and add roles in the dashboard. Adding a role shows the matching `TEAMBRAIN_TOKEN_<ROLE>` environment variable name; the owner generates and configures the token separately. The server never generates or stores role tokens. HTTP authentication reads each active role's configured environment variable and keeps constant-time bearer comparison. Member cards support `manual` and `headless` run-mode labels (headless execution is not implemented) plus a free-text tool label. Authenticated MCP requests update per-role client activity metadata and request counts. Tokens and message bodies are never stored in member records. IP addresses and machine labels are exposed only through the dashboard, and per-role user accounts do not receive other roles' private member metadata.\n\n## Running locally\n\nInstall the pinned dependencies with `python -m pip install -r requirements.txt`. From the project root, start the server:\n\n- Stdio (default): `python server/app.py` or `python server/app.py --stdio`\n- Streamable HTTP: `python server/app.py --http` (defaults to `http://127.0.0.1:8000/mcp`)\n\n## Deploy free with Render and Prisma Postgres\n\nThe repository includes a Render Blueprint for a free web service. Render's local filesystem is ephemeral on the free plan, so the Blueprint requires an external PostgreSQL URL and will fail at startup if it is missing. The Python server uses `psycopg`; it does not use Prisma ORM.\n\n1. Create a Prisma Postgres database in your Prisma account. Choose the persistent Free workspace database, not the temporary `npx create-db` database (temporary databases are deleted after 24 hours unless claimed).\n2. Copy the pooled PostgreSQL connection string from Prisma's database connection page. Keep it private.\n3. Commit and push the project, including `render.yaml`, to GitHub. In Render, choose **New → Blueprint**, connect the repository and branch, and create the service. When prompted for `DATABASE_URL`, paste the Prisma connection string directly into Render's secret field.\n4. Render generates the session secret, dashboard password, and seeded role tokens. Keep them private. Configure MCP clients with the role token needed for each role. `TEAMBRAIN_DASHBOARD_TOKEN` is the fallback owner login password until you create an owner account.\n5. Render assigns HTTPS and a public hostname. The Blueprint allows tha"
+    },
+    {
+      "name": "TRUSTYDB",
+      "description": "PROJECT FOR DATABASE - TEAM OF FOUR",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 73240,
+          "percentage": 91.15
+        },
+        {
+          "name": "HTML",
+          "bytes": 6386,
+          "percentage": 7.95
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 722,
+          "percentage": 0.9
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-10-12T18:47:32Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/TRUSTYDB",
+      "featured": false,
+      "readme": "# TRUSTYDB backend\n\nThis is the Node.js + Oracle implementation for Review 2. It includes a functional browser-based review console served by the same Node.js service, so it needs no separate frontend deployment. The backend imports the three corrected CSVs, detects PRICE conflicts, calculates data-driven bootstrap reliability, produces explainable trust scores, and persists recommendations in Oracle.\n\n## Prerequisites and setup\n\nUse Node.js 20 or later and any Oracle Database account reachable through SQL*Plus. The user supplies their own credentials in `.env`; they are never entered in or stored by the browser.\n\n```bash\ncd \"/Users/ayushsahu/Desktop/DBS Project/backend\"\ncp .env.example .env\n# edit .env with the real Oracle password\nnpm install\n# Creates only missing TRUSTYDB tables; existing tables are left unchanged.\nnpm run setup\nnpm run process\nnpm start\n```\n\nOpen `http://localhost:3000/` for the review console. `npm run process` also runs the safe schema bootstrap automatically, so `npm run setup` is useful as an explicit first-run check but is not required.\n\nThe official `oracledb` package uses Thin mode by default. If the local setup needs Oracle Thick mode, set `ORACLE_CLIENT_LIB_DIR` in `.env` to the Instant Client directory. Credentials never belong in source control; `.env` is intentionally not supplied.\n\nRun the automated, database-free formula tests with:\n\n```bash\nnpm test\n```\n\n## Use your own Oracle data\n\nTRUSTYDB is portable, but it needs a clear data contract rather than guessing the meaning of arbitrary database columns.\n\n### Option 1: import your own source CSV files\n\nSet `TRUSTYDB_INPUT_MODE=csv` (the default). Every source file must have these columns, in this order:\n\n```text\nsource_name,entity_id,product_name,product_title,category,price,stock\n```\n\nEach file represents one source, but the source can have any name such as `MERCHANT_NORTH` or `SUPPLIER_PORTAL`. Configure either a directory or explicit comma-separated filenames:\n\n```env\nTRUSTYDB_DATA_DIR=/Users/me/my-product-sources\n# or\nTRUSTYDB_SOURCE_FILES=north.csv,south.csv,partner.csv\n```\n\nThe processor discovers the source names, creates missing `SOURCES` rows, preserves every original record, detects PRICE conflicts, then writes its trust scores and recommendations. At least two sources are required.\n\n### Option 2: evaluate an existing TRUSTYDB database\n\nSet `TRUSTYDB_INPUT_MODE=database` when a user already has populated `SOURCES`, `ENTITIES`, and `RECORDS` tables using the TRUSTYDB schema. No CSV is read or inserted; the processor automatically examines the records already in Oracle and refreshes conflicts, scores, recommendations, and history.\n\nFor a fresh Oracle account, the backend creates only the missing TRUSTYDB tables. It never drops tables, deletes original `RECORDS`, or alters existing columns. The Oracle account must have `CREATE TABLE` permission only if the tables do not exist yet.\n\n## Processing pipeline\n\n`npm run process` uses one transaction. It validates the CSV header and values, then:\n\n1. Safely creates missing TRUSTYDB tables and maps detected source names to `SOURCES` IDs.\n2. Imports each record only when the same source, entity, title, price and stock combination is not already present.\n3. Detects a PRICE conflict whenever an entity has more than one distinct price and reuses its existing `CONFLICTS` row when present.\n4. Creates an unweighted median price for each conflicted entity as its consensus reference.\n5. Calculates bootstrap reliability, trust scores and recommendations, then commits all results together. A failure rolls back the run.\n\nThis makes repeated normal runs safe: records are skipped, conflicts are reused, and the current trust score/recommendation for a conflict is replaced instead of duplicated. Original `RECORDS` are never deleted or overwritten.\n\n## Explainable trust model\n\nThe initial data has no external price verification, so this backend does **not** claim ground truth. Its bootstrap score is a consensus-based estimate:\n\n```text\nreference price(entity) = unweighted median of reported prices\nsource bootstrap reliability = mean(max(0, 1 - |price - reference| / reference))\n```\n\nThe median is computed before sources are scored or records are selected. It is therefore a transparent reference, not a circular rule saying a selected record is correct. `SOURCE_HISTORY.reliability_score` stores this result on a **0–100** scale until verified outcomes are added. When a source history row has `verified_records > 0`, its reliability instead becomes `correct_records / verified_records`; this takes precedence over bootstrap consensus.\n\nEvery conflicting record receives a 0–100 trust score:\n\n```text\n100 × (0.40 × source reliability\n     + 0.20 × freshness\n     + 0.20 × consensus confirmation\n     + 0.20 × consistency)\n```\n\n- Freshness is calculated from `RECORDS.record_timestamp`: `max(0, 1 - age_in_days / 30)`. Change the 30-day window using `FRESHNESS_WINDOW_DAYS`; the CSV is never used for freshness.\n- Consistency is `max(0, 1 - normalized price deviation from the median)`.\n- Consensus confirmation is a separate, initial verification signal: it is 1 when price is within 2% of the median and falls linearly to 0 by 22% deviation. It is explicitly not external verification.\n\nThe highest trust score is stored in `RECOMMENDATIONS`. Ties are stable: the smaller generated `record_id` wins, and the reason text explains every factor.\n\n## API\n\nStart the backend API with `npm start`.\n\n| Method | Endpoint | Purpose |\n| --- | --- | --- |\n| GET | `/` | Functional TRUSTYDB review console |\n| GET | `/api/health` | Health check without a database connection |\n| GET | `/api/health/database` | Verifies the configured Oracle connection |\n| POST | `/api/process` | Runs the same import-and-trust pipeline as the CLI |\n| POST | `/api/process/upload` | Imports browser-uploaded source CSV rows and runs the pipeline |\n| GET | `/api/conflicts` | Lists PRICE conflicts |\n| GET | `/api/conflicts/:id` | Confl"
+    },
+    {
+      "name": "WEB_PROJECT",
+      "description": "MY PORFOLIO 🎯👨‍💻♨️",
+      "topics": [],
+      "primaryLanguage": "CSS",
+      "languages": [
+        {
+          "name": "CSS",
+          "bytes": 18609,
+          "percentage": 53.63
+        },
+        {
+          "name": "HTML",
+          "bytes": 10192,
+          "percentage": 29.37
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 5899,
+          "percentage": 17
+        }
+      ],
+      "stars": 1,
+      "lastPushedAt": "2026-12-02T18:45:23Z",
+      "homepageUrl": "https://backend-glitch.github.io/WEB_PROJECT/",
+      "url": "https://github.com/Arjun2066/WEB_PROJECT",
+      "featured": false,
+      "readme": "# 🌐 Personal Portfolio Website\r\n\r\nWelcome to my **personal portfolio website** — a clean, responsive, and modern frontend project built with **HTML, CSS, and JavaScript**.  \r\nThis website showcases my skills, projects, and work in a simple and elegant interface.\r\n\r\n---\r\n\r\n## 🚀 Live Demo  \r\n🔗 **Hosted on GitHub Pages ✅✅**  \r\n```md\r\nhttps://arjun2066.github.io/WEB_PROJECT/\r\n```\r\n\r\n---\r\n\r\n## 📌 Features\r\n\r\n| Files | work |\r\n|---------|------|\r\n|**index.html**| Main HTML file|\r\n|**home.css**| Main CSS file |\r\n|**logo.svg**| logo image file|\r\n|**section(Folder)**| it contains all other html files|\r\n|**JS_files(Folder)**|it contains all other js files|\r\n\r\n\r\n---\r\n\r\n## 🛠️ Tech Stack\r\n\r\n| Technology | Purpose |\r\n|-----------|---------|\r\n| **HTML5** | Structure of the website |\r\n| **CSS3** | Styling, layout & animations |\r\n| **JavaScript** | Interactivity & UI features |\r\n| **GitHub Pages** | Free static site hosting |\r\n\r\n---\r\n\r\n## 👨‍💻 Collaborations\r\n For collaboration on frontend projects : you can send me a pull request on my REPO 🎯 :\r\n ```md\r\n https://github.com/backend-glitch/CHIT_AND_CHAT\r\n```\r\n\r\nIf you like this project:\r\n\r\n⭐ Star this repo\r\n\r\n🍴 Fork it\r\n\r\n🧩 Use it as a template\r\n\r\n---\r\n\r\n## 😁About Me\r\n<img src=\"https://gitstar-xcj1.vercel.app/github?user=backend-glitch&emoji=🚀\">\r\n\r\n---\r\n\r\n# 💛 ARJUN 💜 PORFOLIO 💚 2025 🧡\r\n\r\n\r\n\r\n\r\n\r\n"
+    },
+    {
+      "name": "WEBC",
+      "description": "This repo includes my learning of a html , css ,js , ts , all frontend parts 🎯♨️🌐",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 154703,
+          "percentage": 37
+        },
+        {
+          "name": "HTML",
+          "bytes": 141505,
+          "percentage": 33.84
+        },
+        {
+          "name": "CSS",
+          "bytes": 121940,
+          "percentage": 29.16
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-03-24T16:58:19Z",
+      "homepageUrl": "https://webc-six.vercel.app",
+      "url": "https://github.com/Arjun2066/WEBC",
+      "featured": false,
+      "readme": "# 🌐 Frontend Learning Hub\n\nThis repository documents my journey of learning **Frontend Web Development** — from the basics of HTML and CSS to advanced React, TypeScript, and Tailwind CSS.\n\n---\n\n## 📁 Folder Structure\n\n| Folder |level| Description |\n|-------|--|--------------|\n| Notes | ⚪ | Material |\n| gt    | 🟡 | level-1 : my basic web3 projects|\n| my    | 🟡  | level-2 : some standard projects|\n| api-js | 🟢 | level-3 : some advanced js projects using api|\n| react  | 🔴 | level -4 : upcoming react projects|\n\n---\n\n## 🧠 Goals\n- Build a strong foundation in frontend technologies  \n- Practice and store small projects and notes  \n- Create a reusable reference for future web projects\n\n---\n\n## 🛠️ Tech Stack\nHTML • CSS • JavaScript • TypeScript • React • Tailwind CSS\n\n---\n\n## ✨ Author\n**Arjun Verma**  \n[![Follow me on GitHub](https://img.shields.io/badge/-@backend--glitch-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/backend-glitch)\n"
+    }
   ],
   "achievements": [
-    { "name": "unslop-anything · Animate.css Entrance Detection", "status": "merged", "pullRequest": "https://github.com/erkamyaman/unslop-anything/pull/816" },
-    { "name": "Claude Bulkhead · Kilo Code tracking", "status": "merged", "pullRequest": "https://github.com/dooly6276/claude-bulkhead/pull/26" },
-    { "name": "First Contributions · contributor record", "status": "merged", "pullRequest": "https://github.com/firstcontributions/first-contributions/pull/129187" }
-  ]
+    {
+      "name": "unslop-anything · Animate.css Entrance Detection",
+      "status": "merged",
+      "pullRequest": "https://github.com/erkamyaman/unslop-anything/pull/816"
+    },
+    {
+      "name": "Claude Bulkhead · Kilo Code tracking",
+      "status": "merged",
+      "pullRequest": "https://github.com/dooly6276/claude-bulkhead/pull/26"
+    },
+    {
+      "name": "First Contributions · contributor record",
+      "status": "merged",
+      "pullRequest": "https://github.com/firstcontributions/first-contributions/pull/129187"
+    }
+  ],
+  "profileOwner": "Arjun2066"
 }
