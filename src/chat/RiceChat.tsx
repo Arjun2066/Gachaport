@@ -17,7 +17,7 @@ function safeReply(value: unknown): RiceReply | null {
   if (!value || typeof value !== 'object') return null
   const item = value as Record<string, unknown>
   if (typeof item.text !== 'string' || !item.text.trim()) return null
-  const allowed: LinkId[] = ['github', 'leetcode', 'linkedin', 'email', 'webProject', 'gachaportRepo', 'innohackRepo', 'locaiRepo', 'teamBrainRepo', 'sabagentsRepo', 'firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR']
+  const allowed: LinkId[] = ['github', 'leetcode', 'linkedin', 'email', 'webProject', 'gachaportRepo', 'innohackRepo', 'locaiRepo', 'teamBrainRepo', 'sabagentsRepo', 'firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR', 'neoMjsPR']
   const mood = typeof item.mood === 'string' && Object.hasOwn(moods, item.mood) ? item.mood as RiceMood : 'calm'
   const text = item.text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim().slice(0, 900)
   const links = Array.isArray(item.links) ? [...new Set(item.links.filter((id): id is LinkId => typeof id === 'string' && allowed.includes(id as LinkId)))].slice(0, 3) : []

@@ -98,7 +98,7 @@ For the six entries below, status is **as of December 2026**. When Rice mentions
 
 - **firstcontributions — PR #129187:** merged as of December 2026. The exact PR URL is present in `github.json`; **link ID:** `firstContributionsPR`.
 - **claude-bulkhead — PR #26:** added Kilo Code CLI agent tracking; merged as of December 2026. The exact PR URL is present in `github.json`; **link ID:** `claudeBulkheadPR`.
-- **Neo.mjs — PR #23641:** Data Pipeline comparison download feature; open as of December 2026. No PR URL is present in the approved sources; do not link it.
+- **Neo.mjs — PR #23641:** Added JSON comparison report downloads to the Data Pipeline example, exporting worker performance metadata, stage timings, and heartbeat metrics. Extended Playwright E2E tests to verify download behavior and failed-run preservation. Tech: JavaScript, Neo.mjs, and Playwright. Merged on 10 December 2026; status as of December 2026. **PR URL:** `https://github.com/neomjs/neo/pull/23641`; **link ID:** `neoMjsPR`.
 - **productivity — PR #9:** API input validation; open as of December 2026. No PR URL is present in the approved sources; do not link it.
 - **SkillHawk — PR #298:** documentation contribution; open as of December 2026. No PR URL is present in the approved sources; do not link it.
 - **Open-Agents — PR #2715:** copy system prompt button; open as of December 2026. No PR URL is present in the approved sources; do not link it.
@@ -108,7 +108,7 @@ For the six entries below, status is **as of December 2026**. When Rice mentions
 ## TODO — remaining link details
 
 - Provide the Contacts Manager repository name or URL if it should have a project link; no match appears in `github.json`.
-- Provide verified PR URLs for Neo.mjs #23641, productivity #9, SkillHawk #298, and Open-Agents #2715 if those entries should be clickable.
+- Provide verified PR URLs for productivity #9, SkillHawk #298, and Open-Agents #2715 if those entries should be clickable.
 - Provide repository URLs for Components Library and Multi-Contribution Graph if links should be added after those projects exist.
 
 ## Privacy and unknown facts

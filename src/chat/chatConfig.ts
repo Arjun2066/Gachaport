@@ -23,6 +23,7 @@ export const CHAT_LINKS = {
   firstContributionsPR: { label: 'firstcontributions PR #129187', href: 'https://github.com/firstcontributions/first-contributions/pull/129187' },
   claudeBulkheadPR: { label: 'claude-bulkhead PR #26', href: 'https://github.com/dooly6276/claude-bulkhead/pull/26' },
   unslopAnythingPR: { label: 'unslop-anything PR #816', href: 'https://github.com/erkamyaman/unslop-anything/pull/816' },
+  neoMjsPR: { label: 'Neo.mjs PR #23641', href: 'https://github.com/neomjs/neo/pull/23641' },
 } as const
 
 export type ChatLinkId = keyof typeof CHAT_LINKS

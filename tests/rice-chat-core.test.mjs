@@ -17,7 +17,7 @@ test('does not surface a reasoning block embedded in final content', () => {
 
 test('drops unknown and malformed link IDs, preserving unique approved IDs', () => {
   assert.deepEqual(parseRiceReply({ text: 'Links', links: ['github', 'evil', 'email', 'github', 3] }).links, ['github', 'email'])
-  assert.deepEqual(Object.keys(LINK_WHITELIST).sort(), ['email', 'github', 'leetcode', 'linkedin', 'webProject', 'gachaportRepo', 'innohackRepo', 'locaiRepo', 'teamBrainRepo', 'sabagentsRepo', 'firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR'].sort())
+  assert.deepEqual(Object.keys(LINK_WHITELIST).sort(), ['email', 'github', 'leetcode', 'linkedin', 'webProject', 'gachaportRepo', 'innohackRepo', 'locaiRepo', 'teamBrainRepo', 'sabagentsRepo', 'firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR', 'neoMjsPR'].sort())
 })
 
 test('caps generated output length', () => {
@@ -56,7 +56,7 @@ test('answers confirmed education, goals, learning and contribution facts', () =
   assert.match(scriptedReply('What is he currently learning?').text, /Striver|C\+\+/i)
   const contributions = scriptedReply('What open-source contributions has he made?')
   assert.match(contributions.text, /as of December 2026/i)
-  assert.deepEqual(contributions.links, ['firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR'])
+  assert.deepEqual(contributions.links, ['firstContributionsPR', 'claudeBulkheadPR', 'neoMjsPR', 'unslopAnythingPR'])
 })
 
 test('includes compact repository language and descriptive metadata without copying READMEs', () => {

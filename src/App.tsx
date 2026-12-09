@@ -133,6 +133,7 @@ const skills = {
   Tools: ['Git', 'GitHub', 'Windows', 'VS Code'],
 }
 const records = [
+  { date: '10 DEC 2026', state: 'MERGED', title: 'Neo.mjs · Data Pipeline Comparison Export', note: 'Added JSON comparison report downloads with worker performance metadata, stage timings, and heartbeat metrics. Extended Playwright E2E coverage for successful downloads and failed-run preservation. Tech: JavaScript · Neo.mjs · Playwright. PR #23641.', href: 'https://github.com/neomjs/neo/pull/23641', linkText: 'View Pull Request' },
   { date: '06 DEC 2026', state: 'MERGED', title: 'unslop-anything · Animate.css Entrance Detection', note: 'Extended the entrance-everywhere rule to detect repeated directional entrance animations from Animate.css v3 and v4, including WOW.js. Tech: JavaScript · Node.js · Regex. Issue #790 · PR #816.', href: 'https://github.com/erkamyaman/unslop-anything/pull/816', linkText: 'View Pull Request' },
   { date: '02 DEC 2026', state: 'OPEN', title: 'Open-Agents · Copy system prompt button', note: 'Clipboard action, accessible label, and copied feedback.', href: 'https://github.com/DivyashreeR008/Open-Agents/pull/2715' },
   { date: '01 DEC 2026', state: 'OPEN', title: 'SkillHawk · MC-012 community tip', note: 'Added SKILL.md trust-boundary guidance.', href: 'https://github.com/Berserk-hub150/skillhawk/pull/298' },

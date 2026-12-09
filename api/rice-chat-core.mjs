@@ -14,6 +14,7 @@ export const LINK_WHITELIST = Object.freeze({
   firstContributionsPR: { label: 'firstcontributions PR #129187', href: 'https://github.com/firstcontributions/first-contributions/pull/129187' },
   claudeBulkheadPR: { label: 'claude-bulkhead PR #26', href: 'https://github.com/dooly6276/claude-bulkhead/pull/26' },
   unslopAnythingPR: { label: 'unslop-anything PR #816', href: 'https://github.com/erkamyaman/unslop-anything/pull/816' },
+  neoMjsPR: { label: 'Neo.mjs PR #23641', href: 'https://github.com/neomjs/neo/pull/23641' },
 })
 
 /** Keep GitHub records compact while preserving the actual language breakdown. */
@@ -323,7 +324,7 @@ export function linkIdsMentionedInReply(ids, answer, maxLinks = 3) {
   const matchingTerms = {
     github: ['github'], leetcode: ['leetcode'], linkedin: ['linkedin'], email: ['email'], webProject: ['web project'],
     gachaportRepo: ['gachaport'], innohackRepo: ['innohack_hackathon', 'floodguard ai'], locaiRepo: ['locai'], teamBrainRepo: ['teambrain'], sabagentsRepo: ['sabagents'],
-    firstContributionsPR: ['firstcontributions', '#129187'], claudeBulkheadPR: ['claude-bulkhead', '#26'], unslopAnythingPR: ['unslop-anything', '#816'],
+    firstContributionsPR: ['firstcontributions', '#129187'], claudeBulkheadPR: ['claude-bulkhead', '#26'], unslopAnythingPR: ['unslop-anything', '#816'], neoMjsPR: ['neo.mjs', '#23641'],
   }
   const result = []
   for (const id of Array.isArray(ids) ? ids : []) {
@@ -355,7 +356,7 @@ export function scriptedReply(message, history = []) {
   }
   if (/\b(home address|phone number|salary|private repo|private information|password|personal data)\b/.test(q) && /\b(arjun|his|developer|my)\b/.test(q)) return unknown
   if (/\b(good at|how good|skill level|proficien|years of experience|employer|favorite|favourite|opinion)\b/.test(q) && /\b(arjun|he|his|developer)\b/.test(q)) return unknown
-  if (/\b(open.?source|contributions?|pull requests?|\bprs?\b)/.test(q)) return { text: 'As of December 2026, firstcontributions #129187 and claude-bulkhead #26 are merged; Neo.mjs #23641, productivity #9, SkillHawk #298, and Open-Agents #2715 are open. github.json also records unslop-anything #816 as merged, without a status date. Open the linked contribution records to explore.', mood: 'curious', links: ['firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR'] }
+  if (/\b(open.?source|contributions?|pull requests?|\bprs?\b)/.test(q)) return { text: 'As of December 2026, firstcontributions #129187, claude-bulkhead #26, and Neo.mjs #23641 are merged; productivity #9, SkillHawk #298, and Open-Agents #2715 are open. github.json also records unslop-anything #816 as merged, without a status date. Open the linked contribution records to explore.', mood: 'curious', links: ['firstContributionsPR', 'claudeBulkheadPR', 'neoMjsPR', 'unslopAnythingPR'] }
   if (/\b(contacts? manager)\b/.test(q)) return { text: 'Contacts Manager is marked done in the archive. The approved notes do not include its repository or technical details.', mood: 'warm', links: [] }
   if (/\b(components library)\b/.test(q)) return { text: 'Components Library is upcoming, not built yet.', mood: 'thoughtful', links: [] }
   if (/\b(multi[- ]contribution graph)\b/.test(q)) return { text: 'Multi-Contribution Graph is upcoming, not built yet.', mood: 'thoughtful', links: [] }

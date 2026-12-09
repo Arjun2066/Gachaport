@@ -10,7 +10,7 @@
   ],
   "editablePlaceholders": {
     "contactsManagerRepository": "TODO: provide the repository name or URL if a link should be added",
-    "unlinkedContributionPrs": "TODO: provide verified PR URLs for Neo.mjs #23641, productivity #9, SkillHawk #298, and Open-Agents #2715",
+    "unlinkedContributionPrs": "TODO: provide verified PR URLs for productivity #9, SkillHawk #298, and Open-Agents #2715",
     "upcomingProjectRepositories": "TODO: provide repository URLs for Components Library and Multi-Contribution Graph if they are created"
   }
 }
