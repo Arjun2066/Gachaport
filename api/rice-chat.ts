@@ -1,13 +1,13 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { ALLOWED_ORIGINS, buildRiceSystemPrompt, getClientIp, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, validateMessage } from './rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, buildRiceSystemPrompt, createMemoryRateLimiter, getClientIp, groqFailureResult, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, validateMessage } from './rice-chat-core.mjs'
 
 const INPUT_LIMIT = 500
 const OUTPUT_LIMIT = 900
-const MAX_TOKENS = 350
+const MAX_TOKENS = 500
 const MEMORY_WINDOW_MS = 60_000
 const MEMORY_LIMIT = 12
-const memoryBuckets = new Map<string, { count: number; expiresAt: number }>()
+const checkMemoryRateLimit = createMemoryRateLimiter(MEMORY_LIMIT, MEMORY_WINDOW_MS)
 const personaPromise = readFile(resolve(process.cwd(), 'src/chat/rice-persona.json'), 'utf8').then(JSON.parse).catch(() => ({ persona: 'You are Rice, a kind archive guide. Do not invent facts. Say when the archive does not know.' }))
 const knowledgePromise = readFile(resolve(process.cwd(), 'knowledge/about.md'), 'utf8').catch(() => 'The curated portfolio archive is unavailable. Do not invent personal or project facts; use the unknown-fact reply and approved email link.')
 const riceAboutPromise = readFile(resolve(process.cwd(), 'knowledge/rice-about.md'), 'utf8').catch(() => 'Rice is the fictional guide character for Arjun Verma’s portfolio.')
@@ -36,15 +36,7 @@ async function checkRateLimit(ip: string) {
     const values = await result.json() as Array<{ result?: number }>
     return { allowed: Number(values?.[0]?.result ?? 1) <= MEMORY_LIMIT, remaining: Math.max(0, MEMORY_LIMIT - Number(values?.[0]?.result ?? 1)), shared: true }
   }
-  const now = Date.now()
-  for (const [key, value] of memoryBuckets) if (value.expiresAt <= now) memoryBuckets.delete(key)
-  const current = memoryBuckets.get(ip)
-  if (!current || current.expiresAt <= now) {
-    memoryBuckets.set(ip, { count: 1, expiresAt: now + MEMORY_WINDOW_MS })
-    return { allowed: true, remaining: MEMORY_LIMIT - 1, shared: false }
-  }
-  current.count += 1
-  return { allowed: current.count <= MEMORY_LIMIT, remaining: Math.max(0, MEMORY_LIMIT - current.count), shared: false }
+  return checkMemoryRateLimit(ip)
 }
 
 export default async function handler(request: any, response: any) {
@@ -75,10 +67,7 @@ export default async function handler(request: any, response: any) {
   const validatedMessage = validateMessage(body?.message, INPUT_LIMIT)
   if (!validatedMessage.ok) return json(response, validatedMessage.error === 'message_too_long' ? 413 : 400, { error: validatedMessage.error })
   const message = validatedMessage.message
-  const history = Array.isArray(body?.history) ? body.history.slice(-6).flatMap((entry: any) => {
-    if (!entry || !['visitor', 'rice'].includes(entry.role) || typeof entry.text !== 'string') return []
-    return [{ role: entry.role === 'visitor' ? 'user' : 'assistant', content: entry.text.slice(0, INPUT_LIMIT) }]
-  }) : []
+  const history = sanitizeConversationHistory(body?.history, 6, INPUT_LIMIT)
 
   try {
     const rate = await checkRateLimit(getClientIp(request.headers))
@@ -102,10 +91,10 @@ export default async function handler(request: any, response: any) {
       riceAboutPromise,
       readFile(resolve(process.cwd(), 'github.json'), 'utf8').then(JSON.parse).catch(() => ({})),
     ])
-    const system = buildRiceSystemPrompt({ persona: persona.persona, riceAbout: riceAbout.slice(0, 3000), knowledge: knowledge.slice(0, 14_000), githubData })
+    const system = buildRiceSystemPrompt({ persona: persona.persona, riceAbout, knowledge, githubData, message, history: Array.isArray(body?.history) ? body.history : [] })
     const fewShot = Array.isArray(persona.fewShot) ? persona.fewShot.flatMap((example: any) => typeof example?.visitor === 'string' && typeof example?.rice === 'string' ? [
       { role: 'user', content: example.visitor },
-      { role: 'assistant', content: JSON.stringify({ text: example.rice, mood: example.mood || 'calm', links: Array.isArray(example.links) ? example.links : [] }) },
+      { role: 'assistant', content: JSON.stringify({ text: example.rice, mood: example.mood || 'calm', links: Array.isArray(example.links) ? example.links : [], repositories: Array.isArray(example.repositories) ? example.repositories : [] }) },
     ] : []) : []
     const result = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
@@ -130,9 +119,10 @@ export default async function handler(request: any, response: any) {
       return json(response, 429, { fallback: true, retryAt: retryAt || undefined })
     }
     if (!result.ok) {
-      const retryAt = parseRetryAfter(result.headers.get('retry-after'))
+      const failure = groqFailureResult(result.status, result.headers.get('retry-after'))
+      const retryAt = failure.retryAt
       if (result.status === 429 && retryAt) response.setHeader('Retry-After', String(Math.max(1, Math.ceil((retryAt - Date.now()) / 1000))))
-      return json(response, result.status === 429 ? 429 : 502, { fallback: true, retryAt: retryAt || undefined })
+      return json(response, failure.status, { fallback: true, retryAt })
     }
     const payload = await result.json() as any
     // Groq hidden reasoning mode keeps chain-of-thought out of content. Read only final message.content.

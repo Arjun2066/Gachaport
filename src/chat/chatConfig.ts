@@ -6,7 +6,7 @@ export const RICE_CHAT_CONFIG = {
   requestTimeoutMs: 9_000,
   typewriterCharactersPerSecond: 44,
   disclosure: 'Questions and recent chat context are sent to Groq, a third-party AI provider, to generate Rice’s replies. This site does not store chat messages. Vercel may retain function request metadata in platform logs under its plan; this function does not log message text.',
-  suggestions: ['Who is Arjun Verma?', 'Tell me about TEAMBrain.', 'What open-source work has he done?', 'What is he learning?'],
+  suggestions: ['Tell me a joke about Arjun', 'Explain recursion simply', 'What is TEAMBrain?', 'Recommend a project for local AI'],
 } as const
 
 export const CHAT_LINKS = {

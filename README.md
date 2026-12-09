@@ -15,7 +15,7 @@ Use the localhost URL printed by Vite. For a static production build, run `npm r
 
 - [ ] Connect this repository to Vercel with the project settings below; deploy `main`.
 - [ ] Add `GROQ_API_KEY` only as a sensitive Vercel environment variable. Do not add it to GitHub Pages variables, browser code, or committed files.
-- [ ] Add Vercel variables: `GROQ_BASE_URL=https://api.groq.com/openai/v1`, `GROQ_MODEL=openai/gpt-oss-20b`, `GROQ_MAX_TOKENS=350`, `GROQ_TEMPERATURE=0.2`, and `GROQ_REASONING_EFFORT=low`. `GROQ_SMALL_MODEL` is only for live evaluation.
+- [ ] Add Vercel variables: `GROQ_BASE_URL=https://api.groq.com/openai/v1`, `GROQ_MODEL=openai/gpt-oss-20b`, `GROQ_MAX_TOKENS=500`, `GROQ_TEMPERATURE=0.2`, and `GROQ_REASONING_EFFORT=low`. `GROQ_SMALL_MODEL` is only for live evaluation.
 - [ ] Add GitHub repository variable `VITE_RICE_CHAT_API_URL` with the full Vercel URL, ending in `/api/rice-chat`.
 - [ ] In GitHub repository Settings → Pages → Build and deployment, choose **GitHub Actions** as the source.
 - [ ] For local chat, copy `.env.local.example` to `.env.local` and set `VITE_RICE_CHAT_API_URL`; `.env.local` is gitignored. The Vercel function allows localhost ports 5173, 5174, and 5175.
