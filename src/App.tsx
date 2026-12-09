@@ -7,6 +7,7 @@ import NavConstellation from './NavConstellation'
 import WarpReveal from './WarpReveal'
 import { preloadLobbyAssets } from './effects/preloadLobbyAssets'
 import { EFFECT_CONFIG } from './effects/effectConfig'
+import RiceChat from './chat/RiceChat'
 import resonatorProfile from '../assets/characters/Resonator_Roccia.webp'
 import resonatorAbout from '../assets/characters/Resonator_Qiuyuan.webp'
 import resonatorSkills from '../assets/characters/Resonator_Mornye.webp'
@@ -463,6 +464,7 @@ function App() {
     </div>}    <Suspense fallback={null}><RiceCharacter shiftX={characterShift} pokeSignal={pokeSignal} glanceTarget={glanceTarget} section={screen} effectsEnabled={effects} magicEffectsEnabled={riceControls.magicEffects} gesturesEnabled={riceControls.gestures} idleSurprisesEnabled={riceControls.idleSurprises} active={lobbyActive} onReady={handleRiceReady}/></Suspense>
     <div className="cinematic-vignette" aria-hidden="true"/>
     <AnimatePresence>{greetingText && <motion.div className="rice-greeting" role="status" initial={reducedMotion ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={reducedMotion ? undefined : { opacity: 0, y: -4 }} transition={{ duration: reducedMotion ? 0 : .24 }}>{greetingText}</motion.div>}</AnimatePresence>
+    <RiceChat hidden={!lobbyActive || screen !== null} onMood={mood => { if (mood === 'curious' || mood === 'cheerful') setPokeSignal(value => value + 1) }}/>
     {riceFailed && lobbyActive && <p className="rice-load-error" role="status">Character failed to load. Refresh to retry.</p>}
     <header className="lobby-topbar">
       <a className="wordmark baizhi-support-link" href="https://buymeacoffee.com/vineetaarjv" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee (opens in a new tab)" title="Buy me a coffee" data-hint="Buy me a coffee">

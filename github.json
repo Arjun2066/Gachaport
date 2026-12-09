@@ -1,0 +1,22 @@
+{
+  "_note": "Knowledge file for Rice. The daily GitHub Action can refresh these verified public-profile fields. Keep facts sourced and omit private data.",
+  "profile": {
+    "name": "Arjun Verma",
+    "github": "https://github.com/Arjun2066",
+    "leetcode": "https://leetcode.com/u/Arjunverma07/",
+    "linkedin": "https://www.linkedin.com/in/arjun-verma-100a26393/",
+    "email": "vineetaarjun123@gmail.com"
+  },
+  "skills": ["C", "C++", "Python", "Java", "HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS", "Bootstrap", "MySQL", "MongoDB", "Firebase", "Git", "GitHub", "Windows", "VS Code"],
+  "repositories": [
+    { "name": "LocAI", "status": "early development", "summary": "Browser-based AI research workspace for private document libraries, semantic search, and evidence-grounded answers.", "url": "https://github.com/Arjun2066/LocAI" },
+    { "name": "FloodGuard AI", "status": "team hackathon project", "summary": "AI flood prediction and early-warning concept focused on local risk maps and safer evacuation routes.", "url": "https://github.com/Arjun2066/Innohack_hackathon" },
+    { "name": "TeamBrain", "status": "public repository", "summary": "Shared MCP server for a team of AI agents, keeping API contracts, design decisions, messages, and work status in one place.", "url": "https://github.com/Arjun2066/TEAMBrain" },
+    { "name": "Sabagents", "status": "public repository", "summary": "Collaborative environment for connecting AI coding agents and sharing project context across a team.", "url": "https://github.com/Arjun2066/Sabagents" }
+  ],
+  "achievements": [
+    { "name": "unslop-anything · Animate.css Entrance Detection", "status": "merged", "pullRequest": "https://github.com/erkamyaman/unslop-anything/pull/816" },
+    { "name": "Claude Bulkhead · Kilo Code tracking", "status": "merged", "pullRequest": "https://github.com/dooly6276/claude-bulkhead/pull/26" },
+    { "name": "First Contributions · contributor record", "status": "merged", "pullRequest": "https://github.com/firstcontributions/first-contributions/pull/129187" }
+  ]
+}

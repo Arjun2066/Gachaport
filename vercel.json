@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "dist",
+  "functions": {
+    "api/rice-chat.ts": {
+      "includeFiles": ["github.json", "src/chat/rice-persona.json"],
+      "maxDuration": 15
+    }
+  }
+}
