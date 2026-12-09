@@ -181,6 +181,8 @@ function App() {
   const [creditsOpen, setCreditsOpen] = useState(false)
   const [effects, setEffects] = useState(true)
   const [pokeSignal, setPokeSignal] = useState(0)
+  const [chatOpenSignal, setChatOpenSignal] = useState(0)
+  const [riceHovered, setRiceHovered] = useState(false)
   const [live2dReady, setLive2dReady] = useState(false)
   const [glanceTarget, setGlanceTarget] = useState<{ x: number; y: number } | null>(null)
   const [greetingText, setGreetingText] = useState<string | null>(null)
@@ -464,10 +466,11 @@ function App() {
     {EFFECT_CONFIG.loot.enabled && <div ref={lootLayerRef} className="lobby-loot" data-panel-open={screen !== null} data-show-panel-open={EFFECT_CONFIG.loot.showWhilePanelOpen} inert={screen !== null}>
       <div className="lobby-loot-crates">{EFFECT_CONFIG.loot.items.filter(item => item.enabled && item.type === 'crate').map((item, index) => renderLootItem(item, index))}</div>
       <div className="lobby-loot-relics">{EFFECT_CONFIG.loot.items.filter(item => item.enabled && item.type === 'floating').map((item, index) => renderLootItem(item, index))}</div>
-    </div>}    <Suspense fallback={null}><RiceCharacter shiftX={characterShift} pokeSignal={pokeSignal} glanceTarget={glanceTarget} section={screen} effectsEnabled={effects} magicEffectsEnabled={riceControls.magicEffects} gesturesEnabled={riceControls.gestures} idleSurprisesEnabled={riceControls.idleSurprises} active={lobbyActive} onReady={handleRiceReady}/></Suspense>
+    </div>}    <Suspense fallback={null}><RiceCharacter shiftX={characterShift} pokeSignal={pokeSignal} glanceTarget={glanceTarget} section={screen} effectsEnabled={effects} magicEffectsEnabled={riceControls.magicEffects} gesturesEnabled={riceControls.gestures} idleSurprisesEnabled={riceControls.idleSurprises} active={lobbyActive} onReady={handleRiceReady} onBodyHover={hovered => setRiceHovered(hovered && screen === null)} onBodyActivate={() => { setRiceHovered(false); setChatOpenSignal(signal => signal + 1) }}/></Suspense>
+    <AnimatePresence>{riceHovered && lobbyActive && screen === null && <motion.div className="rice-hover-prompt" role="status" initial={reducedMotion ? false : { opacity: 0, y: 8, scale: .97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={reducedMotion ? undefined : { opacity: 0, y: -4 }} transition={{ duration: reducedMotion ? 0 : .2 }}>Wanna know more !!</motion.div>}</AnimatePresence>
     <div className="cinematic-vignette" aria-hidden="true"/>
     <AnimatePresence>{greetingText && <motion.div className="rice-greeting" role="status" initial={reducedMotion ? false : { opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={reducedMotion ? undefined : { opacity: 0, y: -4 }} transition={{ duration: reducedMotion ? 0 : .24 }}>{greetingText}</motion.div>}</AnimatePresence>
-    <RiceChat hidden={!lobbyActive || screen !== null} onMood={mood => { if (mood === 'curious' || mood === 'cheerful') setPokeSignal(value => value + 1) }}/>
+    <RiceChat hidden={!lobbyActive || screen !== null} openSignal={chatOpenSignal} onMood={mood => { if (mood === 'curious' || mood === 'cheerful') setPokeSignal(value => value + 1) }}/>
     {riceFailed && lobbyActive && <p className="rice-load-error" role="status">Character failed to load. Refresh to retry.</p>}
     <header className="lobby-topbar">
       <a className="wordmark baizhi-support-link" href="https://buymeacoffee.com/vineetaarjv" target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee (opens in a new tab)" title="Buy me a coffee" data-hint="Buy me a coffee">

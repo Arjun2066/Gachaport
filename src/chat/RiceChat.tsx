@@ -46,7 +46,7 @@ function safeReply(value: unknown): { text: string; mood: RiceMood; links: LinkI
   return { text: item.text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim().slice(0, 900), mood, links }
 }
 
-export default function RiceChat({ hidden = false, onMood }: { hidden?: boolean; onMood?: (mood: RiceMood) => void }) {
+export default function RiceChat({ hidden = false, openSignal = 0, onMood }: { hidden?: boolean; openSignal?: number; onMood?: (mood: RiceMood) => void }) {
   const [open, setOpen] = useState(false)
   const [turns, setTurns] = useState<Turn[]>([opening])
   const [input, setInput] = useState('')
@@ -57,6 +57,7 @@ export default function RiceChat({ hidden = false, onMood }: { hidden?: boolean;
   const inputRef = useRef<HTMLInputElement>(null)
   const messageId = useRef(2)
   const typeTimer = useRef<number | null>(null)
+  const lastOpenSignal = useRef(openSignal)
 
   useEffect(() => () => { if (typeTimer.current !== null) window.clearInterval(typeTimer.current) }, [])
   useEffect(() => { scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' }) }, [turns, open])
@@ -73,6 +74,12 @@ export default function RiceChat({ hidden = false, onMood }: { hidden?: boolean;
     return () => window.clearInterval(timer)
   }, [cooldownUntil])
   useEffect(() => { if (hidden) setOpen(false) }, [hidden])
+  useEffect(() => {
+    if (openSignal !== lastOpenSignal.current) {
+      lastOpenSignal.current = openSignal
+      setOpen(true)
+    }
+  }, [openSignal])
 
   const typeReply = (reply: RiceReply, id: number) => {
     setTurns(current => [...current, { id, role: 'rice', text: '', mood: reply.mood, links: reply.links, typing: true }])

@@ -78,9 +78,13 @@ type Props = {
   active?: boolean
   /** Called once the Live2D model has finished loading. */
   onReady?: (loaded: boolean, error?: unknown) => void
+  /** Called when the pointer enters or leaves Rice's body hit area. */
+  onBodyHover?: (hovered: boolean) => void
+  /** Called on a click/tap on Rice's body. */
+  onBodyActivate?: () => void
 }
 
-export default function RiceCharacter({ shiftX = 0, pokeSignal = 0, glanceTarget = null, section = null, effectsEnabled = true, magicEffectsEnabled = true, gesturesEnabled = true, idleSurprisesEnabled = true, active = true, onReady }: Props) {
+export default function RiceCharacter({ shiftX = 0, pokeSignal = 0, glanceTarget = null, section = null, effectsEnabled = true, magicEffectsEnabled = true, gesturesEnabled = true, idleSurprisesEnabled = true, active = true, onReady, onBodyHover, onBodyActivate }: Props) {
   const wrap = useRef<HTMLDivElement>(null)
   const shiftRef = useRef(shiftX)
   const particleSystemRef = useRef<ParticleSystemHandle | null>(null)
@@ -96,12 +100,16 @@ export default function RiceCharacter({ shiftX = 0, pokeSignal = 0, glanceTarget
   const idleSurprisesRef = useRef(idleSurprisesEnabled)
   const preferenceSyncRef = useRef<((previous: { magicEffectsEnabled: boolean; gesturesEnabled: boolean; idleSurprisesEnabled: boolean }, next: { magicEffectsEnabled: boolean; gesturesEnabled: boolean; idleSurprisesEnabled: boolean }) => void) | null>(null)
   const activateModelRef = useRef<(() => void) | null>(null)
+  const bodyHoverCallbackRef = useRef(onBodyHover)
+  const bodyActivateCallbackRef = useRef(onBodyActivate)
 
   useEffect(() => { shiftRef.current = shiftX }, [shiftX])
   useEffect(() => { glanceRef.current = glanceTarget }, [glanceTarget])
   useEffect(() => { sectionRef.current = section; sectionActionRef.current?.(section) }, [section])
   useEffect(() => { effectsEnabledRef.current = effectsEnabled }, [effectsEnabled])
   useEffect(() => { activeRef.current = active; particleSystemRef.current?.setEnabled(effectsEnabled && active) }, [active, effectsEnabled])
+  useEffect(() => { bodyHoverCallbackRef.current = onBodyHover }, [onBodyHover])
+  useEffect(() => { bodyActivateCallbackRef.current = onBodyActivate }, [onBodyActivate])
   useEffect(() => { if (active) activateModelRef.current?.() }, [active])
   useLayoutEffect(() => {
     const previous = { magicEffectsEnabled: magicEffectsRef.current, gesturesEnabled: gesturesRef.current, idleSurprisesEnabled: idleSurprisesRef.current }
@@ -521,6 +529,8 @@ export default function RiceCharacter({ shiftX = 0, pokeSignal = 0, glanceTarget
       const hit = model.hitTest(pointerX, pointerY).includes('HitAreaBody')
       if (hit !== lastHit) {
         bodyHovered = hit
+        host.dataset.bodyHovered = String(hit)
+        bodyHoverCallbackRef.current?.(hit)
         const hoverFlame = interactionConfig.triggers.bodyHoverFlame
         if (hoverFlame.enabled && magicEffectsRef.current) {
           if (hit && !motionActive) animateParameters({ ParamFlameOn: hoverFlame.flameOn, ParamFlame: hoverFlame.flame, ParamFlameShaking: hoverFlame.shaking }, hoverFlame.holdMs)
@@ -531,10 +541,14 @@ export default function RiceCharacter({ shiftX = 0, pokeSignal = 0, glanceTarget
     }
 
     const onDown = (e: PointerEvent) => {
-      if (!activeRef.current || !model || !interactionConfig.enabled || !interactionConfig.motion.enabled) return
+      if (!activeRef.current || !model || !interactionConfig.enabled) return
       if ((e.target as Element | null)?.closest('button, a, input, [role="dialog"], .lobby-panel-window')) return
       const r = view.getBoundingClientRect()
       if (model.hitTest(e.clientX - r.left, e.clientY - r.top).includes('HitAreaBody')) {
+        bodyActivateCallbackRef.current?.()
+        host.dataset.bodyHovered = 'false'
+        bodyHoverCallbackRef.current?.(false)
+        if (!interactionConfig.motion.enabled) return
         const click = interactionConfig.triggers.bodyClick
         if (!click.enabled || performance.now() - lastBodyClick < click.cooldownMs || motionActive) return
         lastBodyClick = performance.now()
@@ -545,8 +559,19 @@ export default function RiceCharacter({ shiftX = 0, pokeSignal = 0, glanceTarget
       }
     }
 
+    const onPointerLeave = () => {
+      if (!lastHit) return
+      lastHit = false
+      bodyHovered = false
+      host.dataset.bodyHovered = 'false'
+      bodyHoverCallbackRef.current?.(false)
+      const hoverFlame = interactionConfig.triggers.bodyHoverFlame
+      if (hoverFlame.enabled) restoreParameters(['ParamFlameOn', 'ParamFlame', 'ParamFlameShaking'])
+    }
+
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointerleave', onPointerLeave)
     app.renderer.on('resize', layout)
 
     // Ease toward the target x so the character glides when a panel opens or closes.
@@ -682,6 +707,7 @@ export default function RiceCharacter({ shiftX = 0, pokeSignal = 0, glanceTarget
       document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerleave', onPointerLeave)
       window.removeEventListener('resize', resizeOverlay)
       window.removeEventListener('rice-debug-command', onDebugCommand)
       motionPreference.removeEventListener('change', onMotionPreference)
