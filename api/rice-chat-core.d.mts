@@ -4,6 +4,7 @@ export const LINK_WHITELIST: Readonly<Record<string, { label: string; href: stri
 export function buildRiceSystemPrompt(input: { persona: string; riceAbout: string; knowledge: string; githubData: any; message?: string; history?: any[] }): string
 export function compactGithubRepos(githubData: any): any[]
 export function createMemoryRateLimiter(limit?: number, windowMs?: number, clock?: () => number): (ip: string) => { allowed: boolean; remaining: number; shared: boolean }
+export function groqErrorDiagnostics(status: number, headers: any, payload: unknown, now?: number): Record<string, string | number | undefined>
 export function getClientIp(headers: any): string
 export function groqFailureResult(status: number, retryAfter?: string | null, now?: number): { status: number; fallback: true; retryAt?: number }
 export function linkIdsMentionedInReply(ids: unknown, answer: string, maxLinks?: number): string[]

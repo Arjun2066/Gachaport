@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ALLOWED_ORIGINS, LINK_WHITELIST, buildRiceSystemPrompt, compactGithubRepos, createMemoryRateLimiter, groqFailureResult, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, scriptedReply, selectRelevantReadmes, validateMessage } from '../api/rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, LINK_WHITELIST, buildRiceSystemPrompt, compactGithubRepos, createMemoryRateLimiter, groqErrorDiagnostics, groqFailureResult, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, scriptedReply, selectRelevantReadmes, validateMessage } from '../api/rice-chat-core.mjs'
 
 test('parses a valid mood and final JSON reply', () => {
   assert.deepEqual(parseRiceReply('{"text":"Welcome.","mood":"warm","links":["github"]}'), { text: 'Welcome.', mood: 'warm', links: ['github'] })
@@ -165,6 +165,25 @@ test('API failure handling preserves rate limits and Retry-After while normalizi
   const now = Date.UTC(2026, 0, 1)
   assert.deepEqual(groqFailureResult(429, '12', now), { status: 429, fallback: true, retryAt: now + 12_000 })
   assert.deepEqual(groqFailureResult(500, undefined, now), { status: 502, fallback: true, retryAt: undefined })
+})
+
+test('Groq 429 diagnostics retain safe rate-limit metadata and omit error messages', () => {
+  const now = Date.UTC(2026, 0, 1)
+  const diagnostics = groqErrorDiagnostics(429, new Headers({
+    'x-request-id': 'req_abc-123',
+    'x-ratelimit-limit-requests': '30',
+    'x-ratelimit-remaining-requests': '0',
+    'x-ratelimit-reset-requests': '2s',
+    'x-ratelimit-remaining-tokens': '1200',
+    'retry-after': '2',
+  }), { error: { type: 'requests', code: 'rate_limit_exceeded', message: 'contains private request text' } }, now)
+  assert.equal(diagnostics.providerStatus, 429)
+  assert.equal(diagnostics.errorType, 'requests')
+  assert.equal(diagnostics.errorCode, 'rate_limit_exceeded')
+  assert.equal(diagnostics.requestRemaining, 0)
+  assert.equal(diagnostics.retryAfterSeconds, 2)
+  assert.equal('message' in diagnostics, false)
+  assert.equal(JSON.stringify(diagnostics).includes('private request text'), false)
 })
 
 test('per-IP memory limiter enforces its window and resets after expiry', () => {

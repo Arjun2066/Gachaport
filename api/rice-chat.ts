@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { ALLOWED_ORIGINS, buildRiceSystemPrompt, createMemoryRateLimiter, getClientIp, groqFailureResult, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, validateMessage } from './rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, buildRiceSystemPrompt, createMemoryRateLimiter, getClientIp, groqErrorDiagnostics, groqFailureResult, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, validateMessage } from './rice-chat-core.mjs'
 
 const INPUT_LIMIT = 500
 const OUTPUT_LIMIT = 900
@@ -112,18 +112,17 @@ export default async function handler(request: any, response: any) {
     })
     const remaining = Number(result.headers.get('x-ratelimit-remaining-requests'))
     if (Number.isFinite(remaining)) response.setHeader('X-Groq-Requests-Remaining', String(Math.max(0, remaining)))
-    if (remaining === 0) {
-      const resetAt = parseRetryAfter(result.headers.get('x-ratelimit-reset-requests'))
-      const retryAt = resetAt || parseRetryAfter(result.headers.get('retry-after'))
-      if (retryAt) response.setHeader('Retry-After', String(Math.max(1, Math.ceil((retryAt - Date.now()) / 1000))))
-      return json(response, 429, { fallback: true, retryAt: retryAt || undefined })
-    }
     if (!result.ok) {
+      const errorPayload = await result.json().catch(() => null)
+      const diagnostics = groqErrorDiagnostics(result.status, result.headers, errorPayload)
+      console.warn('[rice-chat] Groq API returned an error', { stage: 'groq_response', model, ...diagnostics })
       const failure = groqFailureResult(result.status, result.headers.get('retry-after'))
-      const retryAt = failure.retryAt
+      const retryAt = parseRetryAfter(result.headers.get('x-ratelimit-reset-requests')) || failure.retryAt
       if (result.status === 429 && retryAt) response.setHeader('Retry-After', String(Math.max(1, Math.ceil((retryAt - Date.now()) / 1000))))
       return json(response, failure.status, { fallback: true, retryAt })
     }
+    // Zero remaining means the successful response used the last request in the provider's window;
+    // it is not itself an error. Only a non-2xx provider status should trigger the fallback.
     const payload = await result.json() as any
     // Groq hidden reasoning mode keeps chain-of-thought out of content. Read only final message.content.
     const finalContent = payload?.choices?.[0]?.message?.content

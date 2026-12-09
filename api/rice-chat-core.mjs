@@ -218,6 +218,33 @@ export function groqFailureResult(status, retryAfter, now = Date.now()) {
   const retryAt = parseRetryAfter(retryAfter, now)
   return { status: status === 429 ? 429 : 502, fallback: true, retryAt: retryAt || undefined }
 }
+
+/** Select only low-risk provider diagnostics; intentionally omit error.message and request payload data. */
+export function groqErrorDiagnostics(status, headers, payload, now = Date.now()) {
+  const get = name => typeof headers?.get === 'function' ? headers.get(name) : headers?.[name] ?? headers?.[name.toLowerCase()]
+  const safeLabel = value => typeof value === 'string' && /^[a-zA-Z0-9_.:-]{1,80}$/.test(value) ? value : undefined
+  const finiteHeader = name => {
+    const raw = get(name)
+    if (raw === null || raw === undefined || raw === '') return undefined
+    const value = Number(raw)
+    return Number.isFinite(value) ? value : undefined
+  }
+  const error = payload && typeof payload === 'object' && payload.error && typeof payload.error === 'object' ? payload.error : {}
+  const retryAfterAt = parseRetryAfter(get('retry-after'), now)
+  return {
+    providerStatus: status,
+    errorType: safeLabel(error.type),
+    errorCode: safeLabel(error.code),
+    requestId: safeLabel(get('x-request-id')),
+    requestLimit: finiteHeader('x-ratelimit-limit-requests'),
+    requestRemaining: finiteHeader('x-ratelimit-remaining-requests'),
+    requestReset: safeLabel(get('x-ratelimit-reset-requests')),
+    tokenLimit: finiteHeader('x-ratelimit-limit-tokens'),
+    tokenRemaining: finiteHeader('x-ratelimit-remaining-tokens'),
+    tokenReset: safeLabel(get('x-ratelimit-reset-tokens')),
+    retryAfterSeconds: retryAfterAt ? Math.max(0, Math.ceil((retryAfterAt - now) / 1000)) : undefined,
+  }
+}
 export function parseRetryAfter(value, now = Date.now()) {
   if (!value) return 0
   const seconds = Number(value)
