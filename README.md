@@ -1,71 +1,220 @@
-# My Gacha Portfolio
+# 🎮 Gachaport — A Gacha-Inspired Developer Portfolio
 
-An interactive React + TypeScript portfolio with a persistent Live2D character stage, six profile panels, and a lightweight cosmic lobby environment.
+<p align="center">
+  <strong>Not your usual developer portfolio.</strong>
+  <br/>
+  An interactive, game-inspired space where software development meets the world of gacha games.
+</p>
 
-## Run locally
+<p align="center">
+  <a href="https://gachaport-tan.vercel.app/">
+    <img src="https://img.shields.io/badge/🌐_Live_Demo-Visit_Gachaport-00D9FF?style=for-the-badge" alt="Live Demo" />
+  </a>
+  <img src="https://img.shields.io/badge/React-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="React TypeScript" />
+  <img src="https://img.shields.io/badge/Build-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+</p>
 
-```powershell
+<!-- Optional: Uncomment and add a screenshot or GIF preview below -->
+<!--
+<p align="center">
+  <img src="public/assets/preview.png" alt="Gachaport Lobby Preview" width="800" />
+</p>
+-->
+
+<p align="center">
+  <img src="gachaport-banner.png"
+       alt="Gachaport — A Portfolio Beyond the Ordinary"
+       width="100%">
+</p>
+
+---
+
+## ✨ What is Gachaport?
+
+Gachaport is my attempt to rethink what a personal developer portfolio can look and feel like.
+
+Inspired by the atmosphere and UI design of modern gacha games, it transforms a traditional portfolio into an interactive cosmic lobby.
+
+Instead of navigating through ordinary sections, visitors can explore my profile, skills, projects, and achievements through a game-inspired interface, accompanied by **Rice**, an AI-powered companion.
+
+The project combines frontend engineering, interactive environments, character integration, and AI-powered conversations into one experience.
+
+## 🚀 Features
+
+- **🎮 Gacha-Inspired Interface** — A custom game-style UI with a cosmic lobby environment.
+- **🌌 Interactive Environment** — An immersive visual experience with 3D elements and layered UI components.
+- **🤖 Meet Rice** — An AI-powered companion that can answer questions about my projects, skills, and GitHub activity.
+- **🎭 Live2D Character Integration** — A persistent character stage that brings the interface to life.
+- **📂 Dynamic GitHub Integration** — Automatically refreshes public GitHub repository information using GitHub Actions.
+- **👤 Interactive Profile Panels** — Six dedicated panels showcasing different aspects of my developer journey.
+- **📱 Responsive Experience** — Designed to make the portfolio accessible across different screen sizes.
+
+## 🛠️ Tech Stack
+
+| Technology     | Purpose                                      |
+| -------------- | -------------------------------------------- |
+| React          | Component-based UI                           |
+| TypeScript     | Type-safe development                        |
+| Vite           | Development and build tooling                |
+| CSS            | Custom interface and animations              |
+| Live2D         | Character integration                        |
+| Groq API       | AI-powered Rice conversations                |
+| Vercel         | Frontend hosting & serverless chat API       |
+| GitHub Actions | Automated GitHub data updates and deployment |
+
+## 🤖 Meet Rice
+
+Rice isn't just a decorative character.
+
+She's an AI-powered companion designed to help visitors explore my developer profile.
+
+You can ask Rice questions about:
+
+- My projects and what they do.
+- Technologies used in my projects.
+- My GitHub repositories and contributions.
+- My development journey and technical interests.
+
+Rice uses a Groq-powered backend, with GitHub repository information refreshed automatically through GitHub Actions.
+
+## 🏗️ Project Architecture
+
+```text
+Gachaport/
+│
+├── api/
+│   └── rice-chat.ts          # Serverless AI chat endpoint
+│
+├── public/
+│   └── assets/               # Character and visual assets
+│
+├── src/
+│   ├── components/           # UI components
+│   ├── chat/                 # Rice persona and chat logic
+│   └── ...                   # Application modules
+│
+├── .github/
+│   └── workflows/            # GitHub Actions automation
+│
+├── github-data-config.json   # GitHub data configuration
+├── github.json               # Refreshed GitHub snapshot
+└── package.json
+```
+
+## 💻 Run Locally
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+```bash
+# Clone the repository
+git clone [https://github.com/Arjun2066/Gachaport.git](https://github.com/Arjun2066/Gachaport.git)
+
+# Navigate into the project
+cd Gachaport
+
+# Install dependencies
 npm install
+
+# Start development server
 npm run dev
 ```
 
-Use the localhost URL printed by Vite. For a static production build, run `npm run build` and deploy the generated `dist` folder.
+Open the localhost URL provided by Vite.
 
-## Chat setup
+> **Note:** Running `npm run dev` starts the Vite frontend only. To test the serverless Rice AI endpoint locally, run `vercel dev` or configure `VITE_RICE_CHAT_API_URL` in your `.env` file to point to a deployed API instance.
 
-- [ ] Connect this repository to Vercel with the project settings below; deploy `main`.
-- [ ] Add `GROQ_API_KEY` only as a sensitive Vercel environment variable. Do not add it to GitHub Pages variables, browser code, or committed files.
-- [ ] Add Vercel variables: `GROQ_BASE_URL=https://api.groq.com/openai/v1`, `GROQ_MODEL=openai/gpt-oss-20b`, `GROQ_MAX_TOKENS=500`, `GROQ_TEMPERATURE=0.2`, and `GROQ_REASONING_EFFORT=low`. `GROQ_SMALL_MODEL` is only for live evaluation.
-- [ ] Add GitHub repository variable `VITE_RICE_CHAT_API_URL` with the full Vercel URL, ending in `/api/rice-chat`.
-- [ ] In GitHub repository Settings → Pages → Build and deployment, choose **GitHub Actions** as the source.
-- [ ] For local chat, copy `.env.local.example` to `.env.local` and set `VITE_RICE_CHAT_API_URL`; `.env.local` is gitignored. The Vercel function allows localhost ports 5173, 5174, and 5175.
-- [ ] Optional shared per-IP limiting: install Upstash Redis through Vercel Marketplace and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` on Vercel.
-- [ ] If Vercel skips the Actions bot commit, create a Deploy Hook for `main` and save its URL as the GitHub Actions secret `VERCEL_DEPLOY_HOOK_URL`. The refresh workflow will use it only after a data change.
-- [ ] Run offline checks with `npm test`. For the opt-in Groq conversation checks, set `GROQ_API_KEY` in your local shell (the live script does not read `.env.local`) and run `npm run test:live`; this sends test prompts to Groq and uses quota.
+### Build for Production
 
-## Rice chat deployment
+```bash
+npm run build
+```
 
-The browser chat uses scripted replies until `VITE_RICE_CHAT_API_URL` is set to the full deployed Vercel function URL, for example `https://your-vercel-project.vercel.app/api/rice-chat`. Put that value in the GitHub Actions repository variable with the same name; the Pages workflow injects it at build time. The Groq key is server-only and must never be prefixed with `VITE_`.
+The production build is generated in the `dist/` directory.
 
-### Vercel project settings
+### Run Tests
 
-- Import this same GitHub repository and deploy the `main` branch.
-- Root Directory: `.` (repository root).
-- Framework Preset: Other.
-- Build Command: `npm run build`.
-- Output Directory: `dist`.
-- Install Command: `npm ci`.
-- Add `GROQ_API_KEY` as a sensitive Environment Variable for Production (and Preview if desired). Add `GROQ_BASE_URL`, `GROQ_MODEL`, `GROQ_MAX_TOKENS`, `GROQ_TEMPERATURE`, and `GROQ_REASONING_EFFORT` as ordinary variables. `GROQ_SMALL_MODEL` is used only by the opt-in live test script.
-- The function allows CORS only from `https://arjun2066.github.io`, `http://localhost:5173`, `http://localhost:5174`, and `http://localhost:5175`.
-- Optional shared rate limiting: install Upstash Redis from Vercel Marketplace and make sure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` are available to the project. Vercel KV is no longer offered for new projects. Without Upstash, the function uses a 12-request-per-minute in-memory limit per IP; serverless instances do not share counters and restarts clear them.
+```bash
+npm test
+```
 
-The function reads `github.json` and `src/chat/rice-persona.json` at deployment time. `.github/workflows/update-github-data.yml` refreshes the public repository snapshot using the built-in `GITHUB_TOKEN`; edit `github-data-config.json` to control the owner, optional include allowlist, exclusions, featured repos, and README character cap. It keeps the last good file on API/rate-limit errors and commits only changed content. Since a default-token push does not start another workflow, this same updater workflow builds and deploys Pages directly when the snapshot changes. The workflow needs `contents: write`, `pages: write`, and `id-token: write`; under Settings → Actions → General, set Workflow permissions to **Read and write permissions**. No personal token is required.
+## ⚙️ Rice AI Configuration
 
-Vercel Git integration normally deploys each push to the connected production branch. Vercel documents a Pro-team condition that the commit author must be a member of that team, so an Actions-bot commit may be skipped on some team projects. Check Vercel → Project → Deployments for a Production deployment whose source commit is the Actions bot's `chore: refresh GitHub portfolio data` SHA. If it is absent, create a Deploy Hook for branch `main` and add its URL as the GitHub Actions secret `VERCEL_DEPLOY_HOOK_URL`; the updater calls it only after changed data is committed. This uses a hook URL, not a personal token. Do not add that secret unless the Git integration is not deploying the bot commit, or it may create duplicate Vercel deployments.
+The AI chat backend uses a serverless API deployed on Vercel.
 
-### GitHub Pages publishing
+Configure the following environment variables in Vercel:
 
-`.github/workflows/deploy-pages.yml` runs on ordinary pushes to `main`; the data updater workflow also deploys Pages directly when it changes `github.json`. Both build with `npm ci` and `npm run build`, then upload and deploy `dist`. The ordinary Pages workflow needs `contents: read`, `pages: write`, and `id-token: write`; select **Settings → Pages → Build and deployment → Source: GitHub Actions** once. Configure repository variable `VITE_RICE_CHAT_API_URL` with the full Vercel endpoint. Vercel separately deploys the same push and keeps the Groq secret in its own environment.
+| Variable                | Purpose                         |
+| ----------------------- | ------------------------------- |
+| `GROQ_API_KEY`          | Secret Groq API key             |
+| `GROQ_BASE_URL`         | Groq API endpoint               |
+| `GROQ_MODEL`            | Main chat model                 |
+| `GROQ_MAX_TOKENS`       | Response token limit            |
+| `GROQ_TEMPERATURE`      | Response generation temperature |
+| `GROQ_REASONING_EFFORT` | Reasoning configuration         |
 
-### Privacy and test commands
+For the frontend, configure:
 
-The chat disclosure says: “Questions and recent chat context are sent to Groq, a third-party AI provider, to generate Rice’s replies. This site does not store chat messages. Vercel may retain function request metadata in platform logs under its plan; this function does not log message text.” The function itself does not write message bodies to logs or storage. Groq receives the question and limited recent chat context to generate the reply. Vercel runtime-log retention depends on the account plan.
+```env
+VITE_RICE_CHAT_API_URL=[https://your-project.vercel.app/api/rice-chat](https://your-project.vercel.app/api/rice-chat)
+```
 
-Run `npm test` for offline parser, prompt-shape, message-limit, link-validation, retry-header, and scripted-fallback checks. `npm run test:live` sends the Rice conversation and safety questions to Groq and requires `GROQ_API_KEY`; it can consume model quota. The live script uses `GROQ_SMALL_MODEL` when configured, then `GROQ_MODEL`, then the default model.
+**Important:** Never expose `GROQ_API_KEY` in frontend code or commit it to the repository.
 
-## Artwork and rights
+For detailed deployment instructions, environment configuration, GitHub Actions setup, and testing, see the repository documentation.
 
-The lobby uses the portfolio owner's observatory background at `public/assets/characters/lobby_2.jpg`, with a Live2D Rice sample model.
+## 🔄 Automated GitHub Updates
 
-The site uses an original portfolio layout and content with credited game item artwork. It does not reproduce a game screen or present an art collection.
+Gachaport includes a GitHub Actions workflow that periodically refreshes my public GitHub profile and repository information.
 
-## Credits and licenses
+The workflow:
 
-- Wuthering Waves artwork used for the Baizhi sticker avatar, resonator portraits, Astrite navigation gem, notice icon, supply cases, lantern, and item drops © Kuro Games. Fan-made, unofficial. This portfolio is not endorsed by Kuro Games.
-- This content uses sample data owned and copyrighted by Live2D Inc. The sample data are utilized in accordance with terms and conditions set by Live2D Inc. This content itself is created at the author's sole discretion.
-- The lobby background `public/assets/characters/lobby_2.jpg` was created by the portfolio owner.
-- Website code © Arjun Verma. The original portfolio code is my own. Any repository license applies only to that code; it does not apply to the Live2D model, Live2D Cubism Core SDK, or third-party artwork.
+- Fetches public repository information using GitHub's built-in token.
+- Updates the local GitHub data snapshot.
+- Preserves the previous valid snapshot if an API or rate-limit error occurs.
+- Commits changes only when the generated data actually changes.
+- Builds and deploys the updated portfolio.
 
-## Source content
+## 🔒 Privacy
 
-Profile, skill, project, and contribution details were taken from the public `Arjun2066` GitHub profile and repositories. Account metrics and open pull-request status are snapshots and can change.
+Rice sends visitor questions and limited recent conversation context to Groq to generate responses.
+
+- Chat messages are not stored by the application.
+- Message text is not written to the Vercel function logs.
+- The Groq API key remains server-side.
+- Vercel may retain request metadata according to its platform policies.
+
+## 🎨 Artwork & Credits
+
+This project features an original portfolio layout and implementation.
+
+- Wuthering Waves artwork © Kuro Games. Used as credited fan-made artwork. This project is unofficial and is not endorsed by Kuro Games.
+- Live2D sample data © Live2D Inc., used according to its applicable terms.
+- Lobby background artwork created by me.
+- Website implementation and original code © Arjun Verma.
+
+Third-party artwork, Live2D assets, and the Cubism Core SDK are not covered by any license applied to this repository's original code.
+
+---
+
+## 🌟 Why I Built This
+
+I wanted to experiment with something beyond the usual portfolio template.
+
+Gachaport gave me an opportunity to explore interactive frontend development, character integration, AI-powered applications, serverless architecture, and automated workflows while building something that reflects my interests.
+
+It's both a personal portfolio and an ongoing engineering experiment.
+
+**If you like the idea, feel free to explore the project, star the repository ⭐, and share your thoughts!**
+
+<p align="center">
+  <strong>Built with ❤️ by Arjun Verma</strong>
+  <br/>
+  <a href="https://github.com/Arjun2066">GitHub</a> •
+  <a href="https://gachaport-tan.vercel.app/">Live Portfolio</a>
+</p>
