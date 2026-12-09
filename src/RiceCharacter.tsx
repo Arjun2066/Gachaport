@@ -3,11 +3,12 @@ import * as PIXI from 'pixi.js'
 import { Live2DModel } from 'pixi-live2d-display/cubism4'
 import { createParticleSystem, type ParticleSystemHandle } from './effects/ParticleSystem'
 import { EFFECT_CONFIG } from './effects/effectConfig'
+import { publicAsset } from './publicAsset'
 
 Live2DModel.registerTicker(PIXI.Ticker)
 
 // ---- Edit these -------------------------------------------------------------
-const MODEL_URL = '/models/rice/rice_pro_t03.model3.json'
+const MODEL_URL = publicAsset('models/rice/rice_pro_t03.model3.json')
 const interactionConfig = EFFECT_CONFIG.character.interactions
 const HEIGHT_RATIO = EFFECT_CONFIG.character.heightRatio // character height as a share of the screen height
 const FOOT_Y = EFFECT_CONFIG.character.footY // where her feet sit, as a share of screen height

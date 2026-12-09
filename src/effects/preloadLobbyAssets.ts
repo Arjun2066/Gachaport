@@ -1,19 +1,20 @@
 import { EFFECT_CONFIG } from './effectConfig'
+import { publicAsset } from '../publicAsset'
 import baizhiAvatar from '../../assets/characters/Baizhi_Sticker_Slice_of_Life_01_08.webp'
 
 const imageSources = () => {
   const loot = EFFECT_CONFIG.loot.items
     .filter(item => item.enabled)
-    .flatMap(item => [`/assets/loot/${item.asset}-96.png`, `/assets/loot/${item.asset}-192.png`])
+    .flatMap(item => [publicAsset(`assets/loot/${item.asset}-96.png`), publicAsset(`assets/loot/${item.asset}-192.png`)])
   return [...new Set([
-    '/assets/characters/lobby_2.jpg',
+    publicAsset('assets/characters/lobby_2.jpg'),
     baizhiAvatar,
     ...loot,
-    '/assets/gems/astrite-256.webp',
+    publicAsset('assets/gems/astrite-256.webp'),
     EFFECT_CONFIG.creditsIcon.source96,
     EFFECT_CONFIG.creditsIcon.source192,
-    '/assets/characters/arjun-portrait-320.webp',
-    '/assets/characters/arjun-portrait-640.webp',
+    publicAsset('assets/characters/arjun-portrait-320.webp'),
+    publicAsset('assets/characters/arjun-portrait-640.webp'),
   ])]
 }
 

@@ -30,6 +30,7 @@ jobs:
       - name: Build static site
         run: npm run build
         env:
+          VITE_BASE_PATH: /Gachaport/
           VITE_RICE_CHAT_API_URL: ${{ vars.VITE_RICE_CHAT_API_URL }}
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -1,3 +1,5 @@
+import { publicAsset } from '../publicAsset'
+
 // All visual effect tuning belongs here.
 export const EFFECT_CONFIG = {
   warpReveal: {
@@ -362,8 +364,8 @@ export const EFFECT_CONFIG = {
     animationEnabled: true,
     size: 32,
     sizeMobile: 28,
-    source96: '/assets/credits/notice-96.png',
-    source192: '/assets/credits/notice-192.png',
+    source96: publicAsset('assets/credits/notice-96.png'),
+    source192: publicAsset('assets/credits/notice-192.png'),
     glowStrength: 0.3,
     hoverGlowStrength: 0.58,
     sparkleCount: 3,
