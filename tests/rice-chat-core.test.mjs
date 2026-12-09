@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { LINK_WHITELIST, parseRetryAfter, parseRiceReply, scriptedReply } from '../api/rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, LINK_WHITELIST, parseRetryAfter, parseRiceReply, scriptedReply } from '../api/rice-chat-core.mjs'
 
 test('parses a valid mood and final JSON reply', () => {
   assert.deepEqual(parseRiceReply('{"text":"Welcome.","mood":"warm","links":["github"]}'), { text: 'Welcome.', mood: 'warm', links: ['github'] })
@@ -51,4 +51,13 @@ test('parses Retry-After as seconds or an HTTP date', () => {
   assert.equal(parseRetryAfter('12', base), base + 12_000)
   assert.equal(parseRetryAfter('1m 2s', base), base + 62_000)
   assert.equal(parseRetryAfter(new Date(base + 5000).toUTCString(), base), base + 5000)
+})
+
+test('CORS permits the Pages origin and all configured Vite fallback ports', () => {
+  assert.deepEqual([...ALLOWED_ORIGINS].sort(), [
+    'https://arjun2066.github.io',
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://localhost:5175',
+  ].sort())
 })

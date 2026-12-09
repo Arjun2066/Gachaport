@@ -1,8 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { getClientIp, parseRetryAfter, parseRiceReply, scriptedReply } from './rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, getClientIp, parseRetryAfter, parseRiceReply } from './rice-chat-core.mjs'
 
-const ALLOWED_ORIGINS = new Set(['https://arjun2066.github.io', 'http://localhost:5173', 'http://localhost:5174'])
 const INPUT_LIMIT = 600
 const OUTPUT_LIMIT = 900
 const MAX_TOKENS = 600

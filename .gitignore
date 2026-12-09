@@ -5,6 +5,8 @@ dist/
 .env
 .env.*
 !.env.example
+.env.local
+!.env.local.example
 *.zip
 *.cmo3
 *.can3
