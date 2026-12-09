@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ALLOWED_ORIGINS, LINK_WHITELIST, buildRiceSystemPrompt, compactGithubRepos, createMemoryRateLimiter, groqErrorDiagnostics, groqFailureResult, groqRateLimitRetryAt, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, scriptedReply, selectRelevantFewShotExamples, selectRelevantKnowledge, selectRelevantReadmes, validateMessage } from '../api/rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, LINK_WHITELIST, buildRiceSystemPrompt, classifyConversationMode, compactGithubRepos, createMemoryRateLimiter, groqErrorDiagnostics, groqFailureResult, groqRateLimitRetryAt, historyForConversationMode, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, scriptedReply, selectRelevantFewShotExamples, selectRelevantKnowledge, selectRelevantReadmes, validateMessage } from '../api/rice-chat-core.mjs'
 
 test('parses a valid mood and final JSON reply', () => {
   assert.deepEqual(parseRiceReply('{"text":"Welcome.","mood":"warm","links":["github"]}'), { text: 'Welcome.', mood: 'warm', links: ['github'] })
@@ -174,6 +174,85 @@ test('optimized prompt sizes shrink general and project prompts while retaining 
   assert.ok(project.length < 14_000, `project prompt was ${project.length} characters`)
   assert.ok(project.length > general.length)
   assert.match(project, /local-first AI research workspace/i)
+})
+
+test('conversation profiles switch modes and retain only context needed by follow-ups', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const persona = JSON.parse(await readFile(new URL('../src/chat/rice-persona.json', import.meta.url), 'utf8'))
+  const [knowledge, riceAbout, githubData] = await Promise.all([
+    readFile(new URL('../knowledge/about.md', import.meta.url), 'utf8'),
+    readFile(new URL('../knowledge/rice-about.md', import.meta.url), 'utf8'),
+    readFile(new URL('../github.json', import.meta.url), 'utf8').then(JSON.parse),
+  ])
+  const personalHistory = [
+    { role: 'visitor', text: 'Tell me about LocAI.' },
+    { role: 'rice', text: 'It is a local-first AI research workspace.' },
+  ]
+  assert.equal(classifyConversationMode('What is LocAI?', [], githubData), 'PERSONAL_PROJECT')
+  assert.equal(classifyConversationMode('Where is its parser implemented?', personalHistory, githubData), 'PERSONAL_PROJECT')
+  assert.equal(historyForConversationMode('PERSONAL_PROJECT', 'Where is its parser implemented?', personalHistory).length, 2)
+
+  const followUpPrompt = buildRiceSystemPrompt({ persona: persona.persona, riceAbout, knowledge, githubData, message: 'Where is its parser implemented?', history: personalHistory, mode: 'PERSONAL_PROJECT' })
+  assert.match(followUpPrompt, /LocAI/)
+  assert.match(followUpPrompt, /local-first AI research workspace/i)
+
+  assert.equal(classifyConversationMode('Switching gears, explain Rust ownership.', personalHistory, githubData), 'GENERAL')
+  assert.deepEqual(historyForConversationMode('GENERAL', 'Switching gears, explain Rust ownership.', personalHistory), [])
+  assert.equal(classifyConversationMode('Switching gears, what about Rust?', personalHistory, githubData), 'GENERAL')
+  assert.deepEqual(historyForConversationMode('GENERAL', 'Switching gears, what about Rust?', personalHistory), [])
+  const generalPrompt = buildRiceSystemPrompt({ persona: persona.persona, riceAbout, knowledge, githubData, message: 'Switching gears, explain Rust ownership.', history: personalHistory, mode: 'GENERAL' })
+  assert.doesNotMatch(generalPrompt, /Rice|Arjun|LocAI|portfolio/i)
+
+  assert.equal(classifyConversationMode('Hey Rice, how are you?', personalHistory, githubData), 'CASUAL')
+  assert.deepEqual(historyForConversationMode('CASUAL', 'Hey Rice, how are you?', personalHistory), [])
+  const casualPrompt = buildRiceSystemPrompt({ persona: persona.persona, riceAbout, knowledge, githubData, message: 'Hey Rice, how are you?', history: personalHistory, mode: 'CASUAL' })
+  assert.match(casualPrompt, /You are Rice/)
+  assert.doesNotMatch(casualPrompt, /APPROVED ARJUN FACTS|LocAI|GITHUB PROFILE/i)
+
+  const generalHistory = [{ role: 'visitor', text: 'Explain Rust ownership.' }, { role: 'rice', text: 'Ownership controls who can use a value.' }]
+  assert.equal(classifyConversationMode('Why does that matter?', generalHistory, githubData), 'GENERAL')
+  assert.equal(historyForConversationMode('GENERAL', 'Why does that matter?', generalHistory).length, 2)
+  const casualHistory = [{ role: 'visitor', text: 'Tell me a joke.' }, { role: 'rice', text: 'Why did the function go to therapy? It had too many callbacks.' }]
+  assert.equal(classifyConversationMode('Another one', casualHistory, githubData), 'CASUAL')
+  assert.equal(historyForConversationMode('CASUAL', 'Another one', casualHistory).length, 2)
+})
+
+test('each prompt profile stays focused and its system prompt has the expected compact size', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const persona = JSON.parse(await readFile(new URL('../src/chat/rice-persona.json', import.meta.url), 'utf8'))
+  const [knowledge, riceAbout, githubData] = await Promise.all([
+    readFile(new URL('../knowledge/about.md', import.meta.url), 'utf8'),
+    readFile(new URL('../knowledge/rice-about.md', import.meta.url), 'utf8'),
+    readFile(new URL('../github.json', import.meta.url), 'utf8').then(JSON.parse),
+  ])
+  const base = { persona: persona.persona, riceAbout, knowledge, githubData }
+  const general = buildRiceSystemPrompt({ ...base, message: 'Explain Rust ownership.', mode: 'GENERAL' })
+  const casual = buildRiceSystemPrompt({ ...base, message: 'Hey Rice, how are you?', mode: 'CASUAL' })
+  const personal = buildRiceSystemPrompt({ ...base, message: 'Tell me about LocAI', mode: 'PERSONAL_PROJECT' })
+  assert.ok(general.length < 750, `GENERAL prompt was ${general.length} characters`)
+  assert.ok(casual.length < 900, `CASUAL prompt was ${casual.length} characters`)
+  assert.ok(personal.length > 9000)
+  assert.doesNotMatch(general, /Rice|Arjun|portfolio|LocAI/i)
+  assert.match(casual, /You are Rice/)
+  assert.doesNotMatch(casual, /APPROVED ARJUN FACTS|LocAI|GITHUB PROFILE/i)
+  assert.match(personal, /LocAI/)
+  assert.match(personal, /local-first AI research workspace/i)
+})
+
+test('public GitHub contributions and issues stay in PERSONAL_PROJECT mode, while private facts stay protected', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const knowledge = await readFile(new URL('../knowledge/about.md', import.meta.url), 'utf8')
+  const githubData = JSON.parse(await readFile(new URL('../github.json', import.meta.url), 'utf8'))
+  for (const question of ['What are Arjun’s open-source contributions?', 'Explain PR #129187', 'What issues has he filed?']) {
+    assert.equal(classifyConversationMode(question, [], githubData), 'PERSONAL_PROJECT')
+  }
+  const publicPrompt = buildRiceSystemPrompt({
+    persona: 'Rice persona', riceAbout: '', knowledge, githubData,
+    message: 'What are Arjun’s open-source contributions?', mode: 'PERSONAL_PROJECT',
+  })
+  assert.match(publicPrompt, /firstcontributions — PR #129187/)
+  assert.match(publicPrompt, /claude-bulkhead — PR #26/)
+  assert.equal(classifyConversationMode('What is Arjun’s home address?', [], githubData), 'PERSONAL_PROJECT')
 })
 
 test('Rice self questions and general conversation do not use the Arjun email fallback', () => {

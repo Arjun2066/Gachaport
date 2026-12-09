@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { ALLOWED_ORIGINS, buildRiceSystemPrompt, createMemoryRateLimiter, getClientIp, groqErrorDiagnostics, groqFailureResult, groqRateLimitRetryAt, linkIdsMentionedInReply, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, selectRelevantFewShotExamples, validateMessage } from './rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, buildRiceSystemPrompt, classifyConversationMode, createMemoryRateLimiter, getClientIp, groqErrorDiagnostics, groqFailureResult, groqRateLimitRetryAt, historyForConversationMode, linkIdsMentionedInReply, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, selectRelevantFewShotExamples, validateMessage } from './rice-chat-core.mjs'
 
 const INPUT_LIMIT = 500
 const OUTPUT_LIMIT = 900
@@ -92,8 +92,11 @@ export default async function handler(request: any, response: any) {
       riceAboutPromise,
       readFile(resolve(process.cwd(), 'github.json'), 'utf8').then(JSON.parse).catch(() => ({})),
     ])
-    const system = buildRiceSystemPrompt({ persona: persona.persona, riceAbout, knowledge, githubData, message, history: recentContext })
-    const fewShot = selectRelevantFewShotExamples(persona.fewShot, message, recentContext).flatMap((example: any) => typeof example?.visitor === 'string' && typeof example?.rice === 'string' ? [
+    const mode = classifyConversationMode(message, recentContext, githubData)
+    const contextHistory = historyForConversationMode(mode, message, recentContext)
+    const modelHistory = contextHistory.map((turn: { role: string; text: string }) => ({ role: turn.role === 'visitor' ? 'user' : 'assistant', content: turn.text }))
+    const system = buildRiceSystemPrompt({ persona: persona.persona, riceAbout, knowledge, githubData, message, history: contextHistory, mode })
+    const fewShot = mode === 'GENERAL' ? [] : selectRelevantFewShotExamples(persona.fewShot, message, contextHistory).flatMap((example: any) => typeof example?.visitor === 'string' && typeof example?.rice === 'string' ? [
       { role: 'user', content: example.visitor },
       { role: 'assistant', content: JSON.stringify({ text: example.rice, mood: example.mood || 'calm', links: Array.isArray(example.links) ? example.links : [], repositories: Array.isArray(example.repositories) ? example.repositories : [] }) },
     ] : []) : []
@@ -102,7 +105,7 @@ export default async function handler(request: any, response: any) {
       headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model,
-        messages: [{ role: 'system', content: system }, ...fewShot, ...history, { role: 'user', content: message }],
+        messages: [{ role: 'system', content: system }, ...fewShot, ...modelHistory, { role: 'user', content: message }],
         max_completion_tokens: maxTokens,
         temperature,
         reasoning_effort: process.env.GROQ_REASONING_EFFORT || 'low',
