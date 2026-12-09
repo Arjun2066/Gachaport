@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { ALLOWED_ORIGINS, buildRiceSystemPrompt, createMemoryRateLimiter, getClientIp, groqErrorDiagnostics, groqFailureResult, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, validateMessage } from './rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, buildRiceSystemPrompt, createMemoryRateLimiter, getClientIp, groqErrorDiagnostics, groqFailureResult, groqRateLimitRetryAt, linkIdsMentionedInReply, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, selectRelevantFewShotExamples, validateMessage } from './rice-chat-core.mjs'
 
 const INPUT_LIMIT = 500
 const OUTPUT_LIMIT = 900
@@ -68,6 +68,7 @@ export default async function handler(request: any, response: any) {
   if (!validatedMessage.ok) return json(response, validatedMessage.error === 'message_too_long' ? 413 : 400, { error: validatedMessage.error })
   const message = validatedMessage.message
   const history = sanitizeConversationHistory(body?.history, 6, INPUT_LIMIT)
+  const recentContext = history.map((turn: { role: string; content: string }) => ({ role: turn.role === 'user' ? 'visitor' : 'rice', text: turn.content }))
 
   try {
     const rate = await checkRateLimit(getClientIp(request.headers))
@@ -91,8 +92,8 @@ export default async function handler(request: any, response: any) {
       riceAboutPromise,
       readFile(resolve(process.cwd(), 'github.json'), 'utf8').then(JSON.parse).catch(() => ({})),
     ])
-    const system = buildRiceSystemPrompt({ persona: persona.persona, riceAbout, knowledge, githubData, message, history: Array.isArray(body?.history) ? body.history : [] })
-    const fewShot = Array.isArray(persona.fewShot) ? persona.fewShot.flatMap((example: any) => typeof example?.visitor === 'string' && typeof example?.rice === 'string' ? [
+    const system = buildRiceSystemPrompt({ persona: persona.persona, riceAbout, knowledge, githubData, message, history: recentContext })
+    const fewShot = selectRelevantFewShotExamples(persona.fewShot, message, recentContext).flatMap((example: any) => typeof example?.visitor === 'string' && typeof example?.rice === 'string' ? [
       { role: 'user', content: example.visitor },
       { role: 'assistant', content: JSON.stringify({ text: example.rice, mood: example.mood || 'calm', links: Array.isArray(example.links) ? example.links : [], repositories: Array.isArray(example.repositories) ? example.repositories : [] }) },
     ] : []) : []
@@ -117,7 +118,7 @@ export default async function handler(request: any, response: any) {
       const diagnostics = groqErrorDiagnostics(result.status, result.headers, errorPayload)
       console.warn('[rice-chat] Groq API returned an error', { stage: 'groq_response', model, ...diagnostics })
       const failure = groqFailureResult(result.status, result.headers.get('retry-after'))
-      const retryAt = parseRetryAfter(result.headers.get('x-ratelimit-reset-requests')) || failure.retryAt
+      const retryAt = result.status === 429 ? groqRateLimitRetryAt(result.headers, errorPayload) : failure.retryAt
       if (result.status === 429 && retryAt) response.setHeader('Retry-After', String(Math.max(1, Math.ceil((retryAt - Date.now()) / 1000))))
       return json(response, failure.status, { fallback: true, retryAt })
     }

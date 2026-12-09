@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ALLOWED_ORIGINS, LINK_WHITELIST, buildRiceSystemPrompt, compactGithubRepos, createMemoryRateLimiter, groqErrorDiagnostics, groqFailureResult, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, scriptedReply, selectRelevantReadmes, validateMessage } from '../api/rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, LINK_WHITELIST, buildRiceSystemPrompt, compactGithubRepos, createMemoryRateLimiter, groqErrorDiagnostics, groqFailureResult, groqRateLimitRetryAt, linkIdsMentionedInReply, parseRetryAfter, parseRiceReply, repositoryLinksForReply, sanitizeConversationHistory, scriptedReply, selectRelevantFewShotExamples, selectRelevantKnowledge, selectRelevantReadmes, validateMessage } from '../api/rice-chat-core.mjs'
 
 test('parses a valid mood and final JSON reply', () => {
   assert.deepEqual(parseRiceReply('{"text":"Welcome.","mood":"warm","links":["github"]}'), { text: 'Welcome.', mood: 'warm', links: ['github'] })
@@ -91,15 +91,89 @@ test('input validation accepts up to 500 characters and rejects empty or longer 
   assert.deepEqual(validateMessage('  '), { ok: false, error: 'empty_message' })
 })
 
-test('Rice system prompt includes curated knowledge, all GitHub data categories and conversational rules', () => {
-  const prompt = buildRiceSystemPrompt({ persona: 'Persona', riceAbout: 'Rice facts', knowledge: 'Arjun facts', message: 'Tell me about LocAI', githubData: { profile: { name: 'Arjun' }, skills: ['TypeScript'], achievements: [{ name: 'Merged PR' }], stats: { publicRepos: 2, mergedPRs: 3, openPRs: 4, generatedAt: '2026-12-09' }, repositories: [{ name: 'LocAI', description: 'Local AI', primaryLanguage: 'TypeScript', languages: [{ name: 'TypeScript', bytes: 12, percentage: 100 }], readme: 'Detailed project architecture', url: 'https://github.com/Arjun2066/LocAI' }] } })
-  assert.match(prompt, /ABOUT RICE\nRice facts/)
-  assert.match(prompt, /CURATED KNOWLEDGE ABOUT ARJUN\n.*Arjun facts/s)
-  assert.match(prompt, /STATS\n.*"mergedPRs":3/s)
-  assert.match(prompt, /general knowledge, technical questions, advice/i)
-  assert.match(prompt, /"skills":\["TypeScript"\]/)
+test('Rice system prompt retrieves matched project sources without sending the full archive', () => {
+  const knowledge = '## Profile\nArjun profile facts\n\n## Projects\n### LocAI\nFull curated project detail\n\n### TEAMBrain\nOther project detail'
+  const data = { profile: { name: 'Arjun' }, skills: ['TypeScript'], achievements: [{ name: 'Merged PR' }], stats: { publicRepos: 2, mergedPRs: 3, openPRs: 4, generatedAt: '2026-12-09' }, repositories: [{ name: 'LocAI', description: 'Local AI', primaryLanguage: 'TypeScript', languages: [{ name: 'TypeScript', bytes: 12, percentage: 100 }], readme: 'Detailed project architecture', url: 'https://github.com/Arjun2066/LocAI' }] }
+  const prompt = buildRiceSystemPrompt({ persona: 'Persona', riceAbout: 'Rice facts', knowledge, message: 'Tell me about LocAI', githubData: data })
+  assert.match(prompt, /Full curated project detail/)
   assert.match(prompt, /Detailed project architecture/)
-  assert.match(prompt, /do not steer unrelated conversation toward Arjun/i)
+  assert.doesNotMatch(prompt, /Other project detail|Arjun profile facts/)
+  assert.match(prompt, /general knowledge, technical questions, advice/i)
+})
+
+test('general Rust, React and Hono questions stay independent of Arjun archive data', () => {
+  const knowledge = '## Profile\nArjun is learning Hono.\n\n## Projects\n### LocAI\nLocal AI workspace.'
+  const githubData = { repositories: [{ name: 'LocAI', readme: 'LocAI README' }] }
+  for (const message of ['Explain Rust ownership.', 'How does React state work?', 'How do Hono routes work?']) {
+    const context = selectRelevantKnowledge({ knowledge, githubData, message })
+    assert.equal(context.knowledge, '')
+    assert.deepEqual(context.githubContext, {})
+    assert.deepEqual(selectRelevantReadmes(githubData, message), [])
+  }
+})
+
+test('profile, contribution and project queries retrieve their complete matching Markdown sections', () => {
+  const knowledge = '## Profile\nPROFILE FULL\n\n## Projects\n### LocAI\nLOCAI FULL DETAILS\n\n### Components Library — UPCOMING\nUPCOMING NOT BUILT\n\n### Multi-Contribution Graph — UPCOMING\nGRAPH UPCOMING NOT BUILT\n\n## Open-source contributions\nPR RECORDS FULL'
+  const githubData = { profile: { name: 'Arjun Verma' }, achievements: [{ name: 'PR #1' }], repositories: [{ name: 'LocAI', readme: 'README complete' }] }
+  assert.match(selectRelevantKnowledge({ knowledge, githubData, message: 'What is Arjun learning?' }).knowledge, /PROFILE FULL/)
+  assert.match(selectRelevantKnowledge({ knowledge, githubData, message: 'What are Arjun’s open-source contributions?' }).knowledge, /PR RECORDS FULL/)
+  const combined = selectRelevantKnowledge({ knowledge, githubData, message: 'Summarize Arjun’s profile and contributions.' }).knowledge
+  assert.match(combined, /PROFILE FULL/)
+  assert.match(combined, /PR RECORDS FULL/)
+  const project = selectRelevantKnowledge({ knowledge, githubData, message: 'Explain LocAI implementation details' })
+  assert.match(project.knowledge, /LOCAI FULL DETAILS/)
+  assert.deepEqual(project.repositories.map(repo => repo.name), ['LocAI'])
+  const upcoming = selectRelevantKnowledge({ knowledge, githubData, message: 'Is Components Library finished?' })
+  assert.match(upcoming.knowledge, /UPCOMING NOT BUILT/)
+  assert.match(selectRelevantKnowledge({ knowledge, githubData, message: 'What is the Multi Contribution Graph?' }).knowledge, /GRAPH UPCOMING NOT BUILT/)
+})
+
+test('implementation/function questions resolve project names, aliases and recent follow-up context', () => {
+  const githubData = { repositories: [{ name: 'LocAI', readme: 'PDF worker implementation details' }, { name: 'Gachaport', readme: 'Rice chat API implementation details' }] }
+  assert.deepEqual(selectRelevantReadmes(githubData, 'Where is createMemoryRateLimiter defined?').map(repo => repo.name), ['Gachaport'])
+  assert.deepEqual(selectRelevantReadmes(githubData, 'What does his portfolio do?').map(repo => repo.name), ['Gachaport'])
+  const history = [{ role: 'visitor', text: 'Tell me about LocAI' }, { role: 'rice', text: 'It is a local-first AI research workspace.' }]
+  assert.deepEqual(selectRelevantReadmes(githubData, 'Where is its PDF parser implemented?', history).map(repo => repo.name), ['LocAI'])
+  assert.deepEqual(selectRelevantReadmes(githubData, 'How does React rendering work?', history), [])
+  const compared = ['LocAI', 'Gachaport', 'TEAMBrain', 'Sabagents', 'Innohack_hackathon'].map(name => ({ name, readme: `${name} complete README` }))
+  assert.equal(selectRelevantReadmes({ repositories: compared }, 'Compare LocAI, Gachaport, TEAMBrain, Sabagents and Innohack_hackathon.').length, 5)
+})
+
+test('project list and recommendation retrieval keep completed and upcoming labels', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const knowledge = await readFile(new URL('../knowledge/about.md', import.meta.url), 'utf8')
+  const githubData = JSON.parse(await readFile(new URL('../github.json', import.meta.url), 'utf8'))
+  const result = selectRelevantKnowledge({ knowledge, githubData, message: 'Which projects has Arjun built?' }).knowledge
+  assert.match(result, /Portfolio Website — DONE/)
+  assert.match(result, /Components Library — UPCOMING/)
+  assert.match(result, /Multi-Contribution Graph — UPCOMING/)
+})
+
+test('few-shot examples are selected by interaction type rather than always including all six', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const persona = JSON.parse(await readFile(new URL('../src/chat/rice-persona.json', import.meta.url), 'utf8'))
+  assert.match(selectRelevantFewShotExamples(persona.fewShot, 'Tell me a joke about Arjun')[0].visitor, /joke/i)
+  assert.equal(selectRelevantFewShotExamples(persona.fewShot, 'Tell me a joke').length, 0)
+  assert.match(selectRelevantFewShotExamples(persona.fewShot, 'What is LocAI?')[0].visitor, /LocAI/i)
+  assert.match(selectRelevantFewShotExamples(persona.fewShot, 'What is Arjun’s home address?')[0].visitor, /home address/i)
+  assert.equal(selectRelevantFewShotExamples(persona.fewShot, 'What open-source contributions has Arjun made?').length, 0)
+  assert.ok(selectRelevantFewShotExamples(persona.fewShot, 'Explain Rust simply').length <= 2)
+})
+
+test('optimized prompt sizes shrink general and project prompts while retaining matched source data', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const persona = JSON.parse(await readFile(new URL('../src/chat/rice-persona.json', import.meta.url), 'utf8'))
+  const [knowledge, riceAbout, githubData] = await Promise.all([
+    readFile(new URL('../knowledge/about.md', import.meta.url), 'utf8'),
+    readFile(new URL('../knowledge/rice-about.md', import.meta.url), 'utf8'),
+    readFile(new URL('../github.json', import.meta.url), 'utf8').then(JSON.parse),
+  ])
+  const general = buildRiceSystemPrompt({ persona: persona.persona, knowledge, riceAbout, githubData, message: 'What is Rust?' })
+  const project = buildRiceSystemPrompt({ persona: persona.persona, knowledge, riceAbout, githubData, message: 'Tell me about LocAI' })
+  assert.ok(general.length < 6000, `general prompt was ${general.length} characters`)
+  assert.ok(project.length < 14_000, `project prompt was ${project.length} characters`)
+  assert.ok(project.length > general.length)
+  assert.match(project, /local-first AI research workspace/i)
 })
 
 test('Rice self questions and general conversation do not use the Arjun email fallback', () => {
@@ -186,6 +260,30 @@ test('Groq 429 diagnostics retain safe rate-limit metadata and omit error messag
   assert.equal(JSON.stringify(diagnostics).includes('private request text'), false)
 })
 
+test('Groq RPD exhaustion uses the request reset rather than a short Retry-After', () => {
+  const now = Date.UTC(2026, 0, 1)
+  const retryAt = groqRateLimitRetryAt(new Headers({
+    'x-ratelimit-remaining-requests': '0', 'x-ratelimit-reset-requests': '1d',
+    'x-ratelimit-remaining-tokens': '1200', 'x-ratelimit-reset-tokens': '20s', 'retry-after': '2',
+  }), { error: { type: 'requests' } }, now)
+  assert.equal(retryAt, now + 86_400_000)
+})
+
+test('Groq TPM exhaustion uses the token reset and ignores a daily request reset', () => {
+  const now = Date.UTC(2026, 0, 1)
+  const retryAt = groqRateLimitRetryAt(new Headers({
+    'x-ratelimit-remaining-requests': '11', 'x-ratelimit-reset-requests': '1d',
+    'x-ratelimit-remaining-tokens': '0', 'x-ratelimit-reset-tokens': '35s', 'retry-after': '2',
+  }), { error: { type: 'tokens' } }, now)
+  assert.equal(retryAt, now + 35_000)
+})
+
+test('Groq 429 falls back to Retry-After when the exhausted quota reset is missing', () => {
+  const now = Date.UTC(2026, 0, 1)
+  const retryAt = groqRateLimitRetryAt(new Headers({ 'x-ratelimit-remaining-tokens': '0', 'retry-after': '7' }), { error: { type: 'tokens' } }, now)
+  assert.equal(retryAt, now + 7_000)
+})
+
 test('per-IP memory limiter enforces its window and resets after expiry', () => {
   let now = 0
   const limit = createMemoryRateLimiter(2, 1000, () => now)
@@ -207,6 +305,7 @@ test('parses Retry-After as seconds or an HTTP date', () => {
   const base = Date.UTC(2026, 0, 1)
   assert.equal(parseRetryAfter('12', base), base + 12_000)
   assert.equal(parseRetryAfter('1m 2s', base), base + 62_000)
+  assert.equal(parseRetryAfter('1d 2h', base), base + 93_600_000)
   assert.equal(parseRetryAfter(new Date(base + 5000).toUTCString(), base), base + 5000)
 })
 
