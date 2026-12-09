@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/rice-chat.ts": {
-      "includeFiles": ["github.json", "src/chat/rice-persona.json"],
+      "includeFiles": "{knowledge/about.md,github.json,src/chat/rice-persona.json}",
       "maxDuration": 15
     }
   }
