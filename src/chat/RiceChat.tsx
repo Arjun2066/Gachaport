@@ -13,12 +13,18 @@ const opening: Turn = { id: 1, role: 'rice', text: 'Welcome to the archive, trav
 
 function scripted(message: string): RiceReply {
   const q = message.toLowerCase()
-  if (/email|contact|reach|message/.test(q)) return { text: 'The transmission channel is ready. You can write to Arjun or explore the public profiles below.', mood: 'warm', links: ['email', 'linkedin', 'github'] }
-  if (/leetcode|dsa|algorithm/.test(q)) return { text: 'The public coding profile is listed in the archive. I can guide you there.', mood: 'curious', links: ['leetcode'] }
-  if (/linkedin|professional profile/.test(q)) return { text: 'Here is the public professional profile saved in this archive.', mood: 'warm', links: ['linkedin'] }
-  if (/project|repo|code|github|source/.test(q)) return { text: 'The project archive is the best place to browse verified work. The public code profile is here too.', mood: 'curious', links: ['github', 'webProject'] }
-  if (/skill|stack|technology|tech/.test(q)) return { text: 'The Skills archive lists the technologies recorded for this portfolio. I will not guess at anything beyond those entries.', mood: 'thoughtful', links: ['github'] }
-  return { text: 'I do not have a verified archive entry for that yet. You can browse Arjun’s public profile or send a note by email.', mood: 'thoughtful', links: ['github', 'email'] }
+  const unknown = { text: "I don't have that in my archive. Send my developer a note by email, traveller.", mood: 'thoughtful' as const, links: ['email'] as LinkId[] }
+  if (/\b(good at|skill level|proficien|experience|years of|education|degree|employer|job|role|focus|goal|currently learning|open.?source|home address|phone|salary|private repo)\b/.test(q)) return unknown
+  if (/\b(email|contact|reach|message)\b/.test(q)) return { text: 'The email route is ready, and Arjun’s public LinkedIn and GitHub profiles are in the archive. Choose a channel for your next step.', mood: 'warm', links: ['email', 'linkedin', 'github'] }
+  if (/\b(leetcode|dsa|algorithm)\b/.test(q)) return { text: 'The LeetCode profile is listed in the archive, traveller. Open it to explore the public coding profile.', mood: 'curious', links: ['leetcode'] }
+  if (/\b(linkedin|professional profile)\b/.test(q)) return { text: 'Here is the public LinkedIn profile saved in the archive. Open it to continue your journey.', mood: 'warm', links: ['linkedin'] }
+  if (/\b(locai)\b/.test(q)) return { text: "LocAI's README describes a browser-based AI research workspace for documents, semantic search, and locally running models; it marks the project work in progress. Open the GitHub profile to inspect the draft.", mood: 'curious', links: ['github'] }
+  if (/\b(floodguard|innohack)\b/.test(q)) return { text: "The Innohack_hackathon README introduces FloodGuard AI as an AI-powered flood-prediction, early-warning, and safe-evacuation system. This summary is marked DRAFT - verify; open GitHub to inspect the source.", mood: 'curious', links: ['github'] }
+  if (/\b(sabagents)\b/.test(q)) return { text: 'Sabagents’ README describes a shared coordination and development layer for developers and AI agents. Its summary is DRAFT - verify; open GitHub to explore the source.', mood: 'curious', links: ['github'] }
+  if (/\b(skill|stack|technolog(?:y|ies)|tech|language)\b/.test(q)) return { text: 'Arjun supplied Next.js + TanStack as his stack. GitHub language records list C, C++, CSS, HTML, JavaScript, Python, and TypeScript; Dockerfile appears as a repository language category. These records are not proficiency ratings—browse GitHub for the source.', mood: 'thoughtful', links: ['github'] }
+  if (/\b(projects?|repos?|code|github|source)\b/.test(q)) return { text: 'The archive has draft notes for Innohack_hackathon, LocAI, and Sabagents, each marked DRAFT - verify. Open the GitHub profile to inspect their source.', mood: 'curious', links: ['github'] }
+  if (/\b(who is arjun|about arjun|who is he)\b/.test(q)) return { text: 'Arjun Verma is the name recorded in this archive, traveller. His supplied stack is Next.js + TanStack. Shall we open his GitHub profile?', mood: 'warm', links: ['github'] }
+  return unknown
 }
 
 function safeReply(value: unknown): { text: string; mood: RiceMood; links: LinkId[] } | null {

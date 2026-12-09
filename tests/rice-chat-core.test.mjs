@@ -28,8 +28,20 @@ test('matches contact questions to the email and approved profiles', () => {
   assert.deepEqual(scriptedReply('How do I contact Arjun?').links, ['email', 'linkedin', 'github'])
 })
 
+test('answers featured-project questions with only whitelisted profile links', () => {
+  assert.match(scriptedReply('Tell me about LocAI').text, /work in progress/i)
+  assert.deepEqual(scriptedReply('Tell me about LocAI').links, ['github'])
+  assert.match(scriptedReply('What projects are in the archive?').text, /DRAFT - verify/i)
+})
+
+test('answers the supplied stack modestly and does not claim proficiency', () => {
+  const reply = scriptedReply('What technologies are in the archive?')
+  assert.match(reply.text, /Next.js \+ TanStack/)
+  assert.match(reply.text, /not proficiency ratings/i)
+})
+
 test('matches code and project questions to archive links', () => {
-  assert.deepEqual(scriptedReply('Where is the GitHub code?').links, ['github', 'webProject'])
+  assert.deepEqual(scriptedReply('Where is the GitHub code?').links, ['github'])
 })
 
 test('matches LeetCode questions to its approved link', () => {
@@ -37,7 +49,8 @@ test('matches LeetCode questions to its approved link', () => {
 })
 
 test('unknown facts get an explicit verified-knowledge fallback', () => {
-  assert.match(scriptedReply('What is Arjun’s home address?').text, /verified archive entry/i)
+  assert.match(scriptedReply('What is Arjun’s home address?').text, /^I don't have that in my archive\./)
+  assert.deepEqual(scriptedReply('What is Arjun’s home address?').links, ['email'])
 })
 
 test('scripted replies never introduce non-whitelisted links', () => {
