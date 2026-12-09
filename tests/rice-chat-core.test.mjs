@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { ALLOWED_ORIGINS, LINK_WHITELIST, parseRetryAfter, parseRiceReply, scriptedReply } from '../api/rice-chat-core.mjs'
+import { ALLOWED_ORIGINS, LINK_WHITELIST, compactGithubRepos, parseRetryAfter, parseRiceReply, scriptedReply } from '../api/rice-chat-core.mjs'
 
 test('parses a valid mood and final JSON reply', () => {
   assert.deepEqual(parseRiceReply('{"text":"Welcome.","mood":"warm","links":["github"]}'), { text: 'Welcome.', mood: 'warm', links: ['github'] })
@@ -17,7 +17,7 @@ test('does not surface a reasoning block embedded in final content', () => {
 
 test('drops unknown and malformed link IDs, preserving unique approved IDs', () => {
   assert.deepEqual(parseRiceReply({ text: 'Links', links: ['github', 'evil', 'email', 'github', 3] }).links, ['github', 'email'])
-  assert.deepEqual(Object.keys(LINK_WHITELIST).sort(), ['email', 'github', 'leetcode', 'linkedin', 'webProject'].sort())
+  assert.deepEqual(Object.keys(LINK_WHITELIST).sort(), ['email', 'github', 'leetcode', 'linkedin', 'webProject', 'gachaportRepo', 'innohackRepo', 'locaiRepo', 'teamBrainRepo', 'sabagentsRepo', 'firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR'].sort())
 })
 
 test('caps generated output length', () => {
@@ -30,8 +30,10 @@ test('matches contact questions to the email and approved profiles', () => {
 
 test('answers featured-project questions with only whitelisted profile links', () => {
   assert.match(scriptedReply('Tell me about LocAI').text, /work in progress/i)
-  assert.deepEqual(scriptedReply('Tell me about LocAI').links, ['github'])
-  assert.match(scriptedReply('What projects are in the archive?').text, /DRAFT - verify/i)
+  assert.deepEqual(scriptedReply('Tell me about LocAI').links, ['locaiRepo'])
+  const projects = scriptedReply('What projects are in the archive?')
+  assert.match(projects.text, /upcoming, not built yet/i)
+  assert.ok(projects.links.includes('teamBrainRepo'))
 })
 
 test('answers the supplied stack modestly and does not claim proficiency', () => {
@@ -41,14 +43,33 @@ test('answers the supplied stack modestly and does not claim proficiency', () =>
 })
 
 test('matches code and project questions to archive links', () => {
-  assert.deepEqual(scriptedReply('Where is the GitHub code?').links, ['github'])
+  assert.ok(scriptedReply('Where is the GitHub code?').links.includes('gachaportRepo'))
 })
 
 test('matches LeetCode questions to its approved link', () => {
   assert.deepEqual(scriptedReply('Can I see LeetCode?').links, ['leetcode'])
 })
 
-test('unknown facts get an explicit verified-knowledge fallback', () => {
+test('answers confirmed education, goals, learning and contribution facts', () => {
+  assert.match(scriptedReply('What is his education?').text, /VIT Vellore/)
+  assert.match(scriptedReply('What are his goals?').text, /2029 placements/)
+  assert.match(scriptedReply('What is he currently learning?').text, /Striver|C\+\+/i)
+  const contributions = scriptedReply('What open-source contributions has he made?')
+  assert.match(contributions.text, /as of December 2026/i)
+  assert.deepEqual(contributions.links, ['firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR'])
+})
+
+test('includes only compact, uncurated public repo fields so curated notes take priority', () => {
+  const data = { repositories: [
+    { name: 'LocAI', description: 'old metadata', primaryLanguage: 'TypeScript', lastPushedAt: '2026-12-04T00:00:00Z', readme: 'must not be copied' },
+    { name: 'NewThing', description: 'A new public repo', primaryLanguage: 'JavaScript', lastPushedAt: '2026-12-09T00:00:00Z', url: 'not included' },
+  ] }
+  assert.deepEqual(compactGithubRepos(data, '- **GitHub repo:** `LocAI`'), [
+    { name: 'NewThing', description: 'A new public repo', primaryLanguage: 'JavaScript', lastUpdated: '2026-12-09T00:00:00Z' },
+  ])
+})
+
+test('unknown facts get the exact archive fallback', () => {
   assert.match(scriptedReply('What is Arjun’s home address?').text, /^I don't have that in my archive\./)
   assert.deepEqual(scriptedReply('What is Arjun’s home address?').links, ['email'])
 })

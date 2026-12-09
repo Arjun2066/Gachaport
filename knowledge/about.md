@@ -1,11 +1,15 @@
 # About Arjun — chatbot archive
 
-This file is the curated source for Rice's personal and project answers. It uses only facts Arjun supplied for this portfolio and repository fields or README text in `github.json`. A `DRAFT - verify` project note is a provisional summary, not a claim about impact, quality, users, performance, or completion. Do not turn TODOs into facts.
+This curated archive combines facts Arjun supplied with repository metadata and README text from `github.json`. Do not infer facts from an empty field. Repository language detection and README technology mentions are not proficiency claims. Use only the supported link IDs recorded for entries below.
 
 ## Profile
 
 - **Name:** Arjun Verma.
-- **Supplied tech stack:** Next.js + TanStack. This is the stack Arjun supplied; no proficiency level is stated.
+- **Role and focus:** Aspiring software engineer focused on backend engineering, AI, full-stack development, and open-source contributions. Interested in practical, production-oriented software rather than tutorial-only projects.
+- **Education:** B.Tech in Computer Science and Engineering at VIT Vellore; second year as of December 2026; expected graduation in 2029.
+- **Supplied tech stack:** Next.js + TanStack. No proficiency level is claimed.
+- **Goals:** Become a strong software engineer by 2029 placements; build a portfolio of technically substantial projects; develop industry-standard engineering skills; contribute consistently to open source; and strengthen DSA and problem-solving. Long-term interests: backend systems, AI engineering, and distributed systems.
+- **Currently learning:** C++ for DSA and competitive programming (Striver A2Z: trees, graphs, DP); JavaScript and TypeScript for full-stack development; Python for AI/ML fundamentals and practical AI projects; backend with Node.js, Hono, APIs, databases, authentication, and system-design fundamentals; and university coursework in cloud computing, software engineering, and models of computation.
 - **GitHub:** `https://github.com/Arjun2066`
 - **LeetCode:** `https://leetcode.com/u/Arjunverma07/`
 - **LinkedIn:** `https://www.linkedin.com/in/arjun-verma-100a26393/`
@@ -14,59 +18,99 @@ This file is the curated source for Rice's personal and project answers. It uses
 
 ## GitHub language and technology records
 
-These are repository observations, not claims of skill or proficiency. Each item below is **from GitHub** (`github.json` language metadata or README text).
+The following additional entries are **from GitHub**. They record repository language breakdowns and the LocAI README's explicitly planned stack; they do not establish proficiency.
 
 - C — from GitHub language metadata.
 - C++ — from GitHub language metadata.
 - CSS — from GitHub language metadata.
-- Dockerfile — from GitHub language breakdown; this is a repository file category, not a proficiency claim.
+- Dockerfile — from GitHub language breakdown; a repository file category, not a proficiency claim.
 - HTML — from GitHub language metadata.
 - JavaScript — from GitHub language metadata.
 - Python — from GitHub language metadata.
-- TypeScript — from GitHub language metadata and the LocAI README's planned stack.
-- React — from GitHub (LocAI README; planned stack).
-- Vite — from GitHub (LocAI README; planned stack).
-- Transformers.js — from GitHub (LocAI README; planned stack).
-- WebLLM — from GitHub (LocAI README; planned stack).
-- Orama — from GitHub (LocAI README; planned stack).
-- IndexedDB — from GitHub (LocAI README; planned stack).
-- PDF.js — from GitHub (LocAI README; planned stack).
-- Web Workers — from GitHub (LocAI README; planned stack).
+- TypeScript — from GitHub language metadata and LocAI's planned README stack.
+- React — from GitHub (LocAI README, planned stack).
+- Vite — from GitHub (LocAI README, planned stack).
+- Transformers.js — from GitHub (LocAI README, planned stack).
+- WebLLM — from GitHub (LocAI README, planned stack).
+- Orama — from GitHub (LocAI README, planned stack).
+- IndexedDB — from GitHub (LocAI README, planned stack).
+- PDF.js — from GitHub (LocAI README, planned stack).
+- Web Workers — from GitHub (LocAI README, planned stack).
 
-The repository topic lists contain no topics. The LocAI README labels its technology stack as **planned**, and says LocAI is a work in progress. Do not describe those planned items as completed project implementation or as Arjun's demonstrated proficiency.
+The current repository topic lists contain no topics. LocAI's README calls its stack **planned** and marks LocAI as work in progress; do not describe the planned stack as completed implementation.
 
-## Featured public project drafts
+## Projects
 
-The link ID `github` is the only approved link ID for these repository notes; it opens the GitHub profile from the chat UI. Project summaries below are drafts based on the matching repository's `github.json` description, README, language data, and last-pushed timestamp.
+Project descriptions below use Arjun's supplied facts and/or the corresponding GitHub description, README, language data, and last-pushed date. Do not add unstated impact, users, performance, maturity, status, or technology stack.
 
-### Innohack_hackathon — DRAFT - verify
+### Portfolio Website — DONE
 
-- **Description:** The GitHub description says “AI FLOOD SYSTEM - TEAM OF 4.” Its README introduces FloodGuard AI as an AI-powered flood-prediction, early-warning, and safe-evacuation system.
-- **Stack evidence:** GitHub language data lists JavaScript (primary), Python, CSS, and HTML. The README excerpt does not establish a verified technology stack.
-- **Link ID:** `github`.
-- **Last updated:** 2026-08-21 (GitHub last-pushed date, UTC).
+- Arjun describes this as an interactive, anime-inspired developer portfolio with a Live2D character. The frontend is hosted on GitHub Pages and its chat function is on Vercel.
+- **GitHub repo:** `Gachaport` (GitHub description: “Next Level Portfolio”). GitHub language data: TypeScript. Last pushed: 2026-12-09 UTC.
+- **Link ID:** `gachaportRepo`.
 
-### LocAI — DRAFT - verify
+### Contacts Manager — DONE
 
-- **Description:** The GitHub description says “local Browser based AI LLM agent.” Its README describes a browser-based AI research workspace for organizing documents, semantic search, and research using locally running AI models. The README marks it work in progress and in early development.
-- **Stack evidence:** No GitHub language breakdown is present. The README's **planned** stack lists TypeScript, React, Vite, Transformers.js, WebLLM, Orama, IndexedDB, PDF.js, and Web Workers.
-- **Link ID:** `github`.
-- **Last updated:** 2026-12-04 (GitHub last-pushed date, UTC).
+- Status supplied by Arjun. No matching repository name, description, language data, or README was found in `github.json`.
+- No link ID is currently available.
 
-### Sabagents — DRAFT - verify
+### LocAI
 
-- **Description:** The GitHub description says “Multidistributed agentic collaboration envirnment.” Its README describes a shared coordination and development layer for developers and AI agents.
-- **Stack evidence:** GitHub language data lists JavaScript as the primary and only detected language. No explicit technology-stack section was identified in the README excerpt.
-- **Link ID:** `github`.
-- **Last updated:** 2026-08-21 (GitHub last-pushed date, UTC).
+- Arjun describes LocAI as a local-first AI research workspace; embeddings, retrieval, and LLM inference are designed to run locally.
+- The README describes a browser-based AI research workspace for organizing documents, semantic search, and research with locally running models. It marks the project work in progress. Its technology stack is explicitly planned, not a verified implementation list.
+- **GitHub repo:** `LocAI`. No GitHub language breakdown is present. Last pushed: 2026-12-04 UTC.
+- **Link ID:** `locaiRepo`.
 
-## TODO — Arjun to confirm or fill in
+### FloodGuard AI — hackathon project
 
-- **Role or professional focus:** TODO — not provided.
-- **Education:** TODO — not provided.
-- **Goals:** TODO — not provided.
-- **Open-source work:** TODO — not provided for this chatbot archive. Do not infer it from the separate `achievements` field in `github.json`.
-- **Currently learning:** TODO — not provided.
-- **Project exclusions:** TODO — confirm whether `TEAMBrain` should be excluded as a school assignment or test. Its GitHub description says “Project for compute rnetwork sem3,” but the available data does not establish whether it is coursework or a test. It is withheld from Rice's project drafts until confirmed.
+- Arjun says it is an AI-focused project developed for a hackathon.
+- `github.json` confirms this is the same repository as **Innohack_hackathon**: that README's title is “FloodGuard AI”; the GitHub description says “AI FLOOD SYSTEM - TEAM OF 4.” The README describes flood prediction, early warnings, and safe evacuation.
+- GitHub language data: JavaScript (primary), Python, CSS, and HTML. Last pushed: 2026-08-21 UTC.
+- **GitHub repo:** `Innohack_hackathon`.
+- **Link ID:** `innohackRepo`.
 
-When asked for a TODO fact or any other absent personal detail, Rice must say: **“I don't have that in my archive.”** Then offer the approved email link. Never guess or provide a phone number, home address, salary expectations, private repository information, or other facts absent from the approved sources.
+### TEAMBrain
+
+- Arjun describes TEAMBrain as a shared coordination and decision-making platform for human developers and AI coding agents working together on software projects. It focuses on shared contracts, decisions, messages, and progress tracking, with approval requirements for breaking changes. Arjun says it was originally built to solve his own coordination problems and for use with a team. Do not call it coursework.
+- **GitHub repo:** `TEAMBrain`. The GitHub README describes shared contracts, proposals, messages, and status/progress tools. GitHub language data: Python (primary) and Dockerfile. Last pushed: 2026-11-06 UTC.
+- **Link ID:** `teamBrainRepo`.
+
+### Sabagents
+
+- The GitHub description says “Multidistributed agentic collaboration envirnment.” Its README describes a shared coordination and development layer for developers and AI agents.
+- GitHub language data: JavaScript (primary and only detected language). Last pushed: 2026-08-21 UTC.
+- **GitHub repo:** `Sabagents`.
+- **Link ID:** `sabagentsRepo`.
+
+### Components Library — UPCOMING
+
+- Planned, not built. Rice must call it upcoming and must not describe it as an existing project.
+- No repository link is present in the approved sources.
+
+### Multi-Contribution Graph — UPCOMING
+
+- Planned, not built. Rice must call it upcoming and must not describe it as an existing project.
+- No repository link is present in the approved sources.
+
+## Open-source contributions
+
+For the six entries below, status is **as of December 2026**. When Rice mentions any of these statuses, she must include the phrase “as of December 2026.” Do not invent repository owners or PR URLs.
+
+- **firstcontributions — PR #129187:** merged as of December 2026. The exact PR URL is present in `github.json`; **link ID:** `firstContributionsPR`.
+- **claude-bulkhead — PR #26:** added Kilo Code CLI agent tracking; merged as of December 2026. The exact PR URL is present in `github.json`; **link ID:** `claudeBulkheadPR`.
+- **Neo.mjs — PR #23641:** Data Pipeline comparison download feature; open as of December 2026. No PR URL is present in the approved sources; do not link it.
+- **productivity — PR #9:** API input validation; open as of December 2026. No PR URL is present in the approved sources; do not link it.
+- **SkillHawk — PR #298:** documentation contribution; open as of December 2026. No PR URL is present in the approved sources; do not link it.
+- **Open-Agents — PR #2715:** copy system prompt button; open as of December 2026. No PR URL is present in the approved sources; do not link it.
+- **unslop-anything — PR #816:** `github.json` records this Animate.css entrance-detection contribution as merged and provides its exact PR URL. The date of that status is not stated in the record; do not claim an “as of” date for it. **Link ID:** `unslopAnythingPR`.
+- Arjun is also exploring other beginner-friendly and intermediate open-source contributions.
+
+## TODO — remaining link details
+
+- Provide the Contacts Manager repository name or URL if it should have a project link; no match appears in `github.json`.
+- Provide verified PR URLs for Neo.mjs #23641, productivity #9, SkillHawk #298, and Open-Agents #2715 if those entries should be clickable.
+- Provide repository URLs for Components Library and Multi-Contribution Graph if links should be added after those projects exist.
+
+## Privacy and unknown facts
+
+Never share a phone number, home address, salary expectations, private repositories, or facts absent from this archive and the approved repository fields. For any unknown fact, Rice must say exactly: **“I don't have that in my archive.”** Then offer the approved email link.
