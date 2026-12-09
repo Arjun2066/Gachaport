@@ -21,6 +21,12 @@
 </p>
 -->
 
+<p align="center">
+  <img src="gachaport-banner.png"
+       alt="Gachaport — A Portfolio Beyond the Ordinary"
+       width="100%">
+</p>
+
 ---
 
 ## ✨ What is Gachaport?
