@@ -99,7 +99,7 @@ export default async function handler(request: any, response: any) {
     const fewShot = mode === 'GENERAL' ? [] : selectRelevantFewShotExamples(persona.fewShot, message, contextHistory).flatMap((example: any) => typeof example?.visitor === 'string' && typeof example?.rice === 'string' ? [
       { role: 'user', content: example.visitor },
       { role: 'assistant', content: JSON.stringify({ text: example.rice, mood: example.mood || 'calm', links: Array.isArray(example.links) ? example.links : [], repositories: Array.isArray(example.repositories) ? example.repositories : [] }) },
-    ] : []) : []
+    ] : [])
     const result = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}`, 'Content-Type': 'application/json' },

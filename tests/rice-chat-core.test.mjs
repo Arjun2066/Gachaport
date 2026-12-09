@@ -239,6 +239,19 @@ test('each prompt profile stays focused and its system prompt has the expected c
   assert.match(personal, /local-first AI research workspace/i)
 })
 
+test('Rice API entrypoint and shared core parse and import as ESM at startup', async () => {
+  const { spawnSync } = await import('node:child_process')
+  const { readFile } = await import('node:fs/promises')
+  const { transform } = await import('esbuild')
+  const coreCheck = spawnSync(process.execPath, ['--check', 'api/rice-chat-core.mjs'], { encoding: 'utf8' })
+  assert.equal(coreCheck.status, 0, coreCheck.stderr)
+  const source = await readFile(new URL('../api/rice-chat.ts', import.meta.url), 'utf8')
+  await transform(source, { loader: 'ts', format: 'esm' })
+  const imported = await import('../api/rice-chat-core.mjs')
+  assert.equal(typeof imported.buildRiceSystemPrompt, 'function')
+  assert.equal(typeof imported.classifyConversationMode, 'function')
+})
+
 test('public GitHub contributions and issues stay in PERSONAL_PROJECT mode, while private facts stay protected', async () => {
   const { readFile } = await import('node:fs/promises')
   const knowledge = await readFile(new URL('../knowledge/about.md', import.meta.url), 'utf8')
