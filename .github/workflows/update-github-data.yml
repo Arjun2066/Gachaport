@@ -66,6 +66,14 @@ jobs:
                 cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
               } while (cursor);
 
+              const contributionStats = await github.graphql(`query($mergedQuery: String!, $openQuery: String!) {
+                merged: search(query: $mergedQuery, type: ISSUE, first: 1) { issueCount }
+                open: search(query: $openQuery, type: ISSUE, first: 1) { issueCount }
+              }`, {
+                mergedQuery: `author:${owner} is:pr is:merged`,
+                openQuery: `author:${owner} is:pr is:open`,
+              });
+
               const include = new Set((config.include || []).map(name => String(name).toLowerCase()));
               const exclude = new Set((config.exclude || []).map(name => String(name).toLowerCase()));
               const featured = new Set((config.featured || []).map(name => String(name).toLowerCase()));
@@ -113,7 +121,17 @@ jobs:
 
               enriched.sort((a, b) => a.name.localeCompare(b.name));
               const current = JSON.parse(fs.readFileSync('github.json', 'utf8'));
-              const next = { ...current, profileOwner: owner, repositories: enriched };
+              const next = {
+                ...current,
+                profileOwner: owner,
+                repositories: enriched,
+                stats: {
+                  publicRepos: enriched.length,
+                  mergedPRs: contributionStats.merged.issueCount,
+                  openPRs: contributionStats.open.issueCount,
+                  generatedAt: new Date().toISOString().slice(0, 10),
+                },
+              };
               const output = `${JSON.stringify(next, null, 2)}\n`;
               const previous = fs.readFileSync('github.json', 'utf8');
               if (output === previous) {

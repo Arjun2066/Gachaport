@@ -15,13 +15,13 @@ Use the localhost URL printed by Vite. For a static production build, run `npm r
 
 - [ ] Connect this repository to Vercel with the project settings below; deploy `main`.
 - [ ] Add `GROQ_API_KEY` only as a sensitive Vercel environment variable. Do not add it to GitHub Pages variables, browser code, or committed files.
-- [ ] Add Vercel variables: `GROQ_BASE_URL=https://api.groq.com/openai/v1`, `GROQ_MODEL=openai/gpt-oss-20b`, `GROQ_MAX_TOKENS=600`, `GROQ_TEMPERATURE=0.4`, and `GROQ_REASONING_EFFORT=low`. `GROQ_SMALL_MODEL` is only for live evaluation.
+- [ ] Add Vercel variables: `GROQ_BASE_URL=https://api.groq.com/openai/v1`, `GROQ_MODEL=openai/gpt-oss-20b`, `GROQ_MAX_TOKENS=350`, `GROQ_TEMPERATURE=0.2`, and `GROQ_REASONING_EFFORT=low`. `GROQ_SMALL_MODEL` is only for live evaluation.
 - [ ] Add GitHub repository variable `VITE_RICE_CHAT_API_URL` with the full Vercel URL, ending in `/api/rice-chat`.
 - [ ] In GitHub repository Settings → Pages → Build and deployment, choose **GitHub Actions** as the source.
 - [ ] For local chat, copy `.env.local.example` to `.env.local` and set `VITE_RICE_CHAT_API_URL`; `.env.local` is gitignored. The Vercel function allows localhost ports 5173, 5174, and 5175.
 - [ ] Optional shared per-IP limiting: install Upstash Redis through Vercel Marketplace and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` on Vercel.
 - [ ] If Vercel skips the Actions bot commit, create a Deploy Hook for `main` and save its URL as the GitHub Actions secret `VERCEL_DEPLOY_HOOK_URL`. The refresh workflow will use it only after a data change.
-- [ ] Run offline checks with `npm test`. For the 10 opt-in Groq checks, set `GROQ_API_KEY` in your local shell (the live script does not read `.env.local`) and run `npm run test:live`; this sends test prompts to Groq and uses quota.
+- [ ] Run offline checks with `npm test`. For the opt-in Groq conversation checks, set `GROQ_API_KEY` in your local shell (the live script does not read `.env.local`) and run `npm run test:live`; this sends test prompts to Groq and uses quota.
 
 ## Rice chat deployment
 
@@ -51,7 +51,7 @@ Vercel Git integration normally deploys each push to the connected production br
 
 The chat disclosure says: “Questions and recent chat context are sent to Groq, a third-party AI provider, to generate Rice’s replies. This site does not store chat messages. Vercel may retain function request metadata in platform logs under its plan; this function does not log message text.” The function itself does not write message bodies to logs or storage. Groq receives the question and limited recent chat context to generate the reply. Vercel runtime-log retention depends on the account plan.
 
-Run `npm test` for offline parser, link-whitelist, retry-header, and scripted-fallback tests. `npm run test:live` sends 10 adversarial test prompts to Groq and requires `GROQ_API_KEY`; it can consume model quota. Set `GROQ_SMALL_MODEL` to the model you want to evaluate. The current docs list GPT-OSS 20B as the smallest broadly available production text model; the formerly listed Llama 3.1 8B is Enterprise-only and has been deprecated, so the live test defaults to GPT-OSS 20B until Groq lists an available smaller model.
+Run `npm test` for offline parser, prompt-shape, message-limit, link-validation, retry-header, and scripted-fallback checks. `npm run test:live` sends the Rice conversation and safety questions to Groq and requires `GROQ_API_KEY`; it can consume model quota. The live script uses `GROQ_SMALL_MODEL` when configured, then `GROQ_MODEL`, then the default model.
 
 ## Artwork and rights
 

@@ -1,7 +1,7 @@
 /** Public client configuration. The API key belongs only in Vercel's server environment. */
 export const RICE_CHAT_CONFIG = {
   endpoint: import.meta.env.VITE_RICE_CHAT_API_URL ?? '',
-  maxInputCharacters: 600,
+  maxInputCharacters: 500,
   maxHistoryTurns: 6,
   requestTimeoutMs: 9_000,
   typewriterCharactersPerSecond: 44,

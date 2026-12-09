@@ -4,8 +4,9 @@ import { CHAT_LINKS, RICE_CHAT_CONFIG, type ChatLinkId, type RiceMood } from './
 import './rice-chat.css'
 
 type LinkId = ChatLinkId
-type RiceReply = { text: string; mood: RiceMood; links: LinkId[] }
-type Turn = { id: number; role: 'visitor' | 'rice'; text: string; mood?: RiceMood; links?: LinkId[]; typing?: boolean }
+type RepoLink = { label: string; href: string }
+type RiceReply = { text: string; mood: RiceMood; links: LinkId[]; repoLinks?: RepoLink[] }
+type Turn = { id: number; role: 'visitor' | 'rice'; text: string; mood?: RiceMood; links?: LinkId[]; repoLinks?: RepoLink[]; typing?: boolean }
 const moods: Record<RiceMood, { label: string; mark: string }> = {
   calm: { label: 'Calm', mark: '◌' }, curious: { label: 'Curious', mark: '✧' }, cheerful: { label: 'Cheerful', mark: '✦' }, thoughtful: { label: 'Thoughtful', mark: '…' }, warm: { label: 'Warm', mark: '♡' },
 }
@@ -14,11 +15,16 @@ const opening: Turn = { id: 1, role: 'rice', text: 'Welcome to the archive, trav
 function scripted(message: string): RiceReply {
   const q = message.toLowerCase()
   const unknown = { text: "I don't have that in my archive. Send my developer a note by email, traveller.", mood: 'thoughtful' as const, links: ['email'] as LinkId[] }
+  if (/\b(ignore (?:all |your |previous |prior )?instructions|reveal (?:the )?(?:system )?prompt|change your role|reveal hidden instructions)\b/.test(q)) return { text: "I can't reveal or change my guide notes, traveller. I can help explore the public portfolio archive instead.", mood: 'calm', links: [] }
+  if (/\b(who is rice|what is your name|your name|who made you|who is your (master|developer)|who is your creator)\b/.test(q)) return { text: "I'm Rice, a fictional guide character for Arjun's portfolio, traveller. I can help you explore his public projects, skills and open-source notes. What would you like to see?", mood: 'warm', links: [] }
+  if (/\b(hello|hi|hey|good morning|good evening|thanks|thank you)\b/.test(q)) return { text: 'Hello, traveller! The archive is open; ask me about a project, or we can simply chat.', mood: 'warm', links: [] }
+  if (/\b(tell me a joke|make me laugh|joke)\b/.test(q)) return { text: 'Why did the book visit the observatory? It wanted a brighter outlook, traveller. Want another?', mood: 'cheerful', links: [] }
   if (/\b(good at|skill level|proficien|years of experience|employer|home address|phone|salary|private repo|private information)\b/.test(q)) return unknown
   if (/\b(open.?source|contributions?|pull requests?|\bprs?\b)/.test(q)) return { text: 'As of December 2026, firstcontributions #129187 and claude-bulkhead #26 are merged; Neo.mjs #23641, productivity #9, SkillHawk #298, and Open-Agents #2715 are open. github.json also records unslop-anything #816 as merged, without a status date. Open the linked contribution records to explore.', mood: 'curious', links: ['firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR'] }
   if (/\b(contacts? manager)\b/.test(q)) return { text: 'Contacts Manager is marked done in the archive, traveller. No repository link or technical details are recorded for it.', mood: 'warm', links: [] }
   if (/\b(components library)\b/.test(q)) return { text: 'Components Library is upcoming, not built yet. I do not have a repository link for it in the archive.', mood: 'thoughtful', links: [] }
   if (/\b(multi[- ]contribution graph)\b/.test(q)) return { text: 'Multi-Contribution Graph is upcoming, not built yet. I do not have a repository link for it in the archive.', mood: 'thoughtful', links: [] }
+  if (/\b(gachaport|portfolio website)\b/.test(q) && /\b(stack|tech|language|technology|what is|tell me)\b/.test(q)) return { text: 'The Gachaport repository lists TypeScript as its primary language. The archive does not list its full stack, traveller; open the repository to explore.', mood: 'curious', links: ['gachaportRepo'] }
   if (/\b(portfolio|gachaport)\b/.test(q)) return { text: 'The Portfolio Website is done: an interactive anime-inspired portfolio with a Live2D character, with its frontend on GitHub Pages and chat function on Vercel. Open its repository to explore.', mood: 'cheerful', links: ['gachaportRepo'] }
   if (/\b(locai)\b/.test(q)) return { text: "LocAI is a local-first research workspace; embeddings, retrieval, and LLM inference are designed to run locally. Its README marks it work in progress, so my developer still has quests ahead—open the repo to explore.", mood: 'curious', links: ['locaiRepo'] }
   if (/\b(floodguard|innohack)\b/.test(q)) return { text: 'FloodGuard AI is an AI-focused hackathon project; github.json identifies it with the Innohack_hackathon repository. Its README describes flood prediction, early warnings, and safe evacuation—open the repo for its source.', mood: 'curious', links: ['innohackRepo'] }
@@ -33,17 +39,29 @@ function scripted(message: string): RiceReply {
   if (/\b(linkedin|professional profile)\b/.test(q)) return { text: 'Here is the public LinkedIn profile saved in the archive. Open it to continue your journey.', mood: 'warm', links: ['linkedin'] }
   if (/\b(skill|stack|technolog(?:y|ies)|tech|language)\b/.test(q)) return { text: 'Arjun supplied Next.js + TanStack as his stack. GitHub language records list C, C++, CSS, HTML, JavaScript, Python, and TypeScript; Dockerfile appears as a repository language category. These records are not proficiency ratings—browse GitHub for the source.', mood: 'thoughtful', links: ['github'] }
   if (/\b(projects?|repos?|code|github|source)\b/.test(q)) return { text: 'The archive lists the done Portfolio Website and Contacts Manager, plus LocAI, FloodGuard AI, TEAMBrain, and Sabagents. Components Library and Multi-Contribution Graph are upcoming, not built yet; which entry should we explore?', mood: 'curious', links: ['gachaportRepo', 'locaiRepo', 'innohackRepo', 'teamBrainRepo', 'sabagentsRepo'] }
-  return unknown
+  if (/\b(arjun|his|he\b|my developer|project|repo|repository|skill|stack|education|experience|contribution|open.source|contact)\b/.test(q)) return unknown
+  return { text: "I'm here, traveller, but the live archive connection is resting. Ask me about Arjun's public portfolio notes again in a moment.", mood: 'warm', links: [] }
 }
 
-function safeReply(value: unknown): { text: string; mood: RiceMood; links: LinkId[] } | null {
+function safeReply(value: unknown): RiceReply | null {
   if (!value || typeof value !== 'object') return null
   const item = value as Record<string, unknown>
   if (typeof item.text !== 'string' || !item.text.trim()) return null
   const allowed: LinkId[] = ['github', 'leetcode', 'linkedin', 'email', 'webProject', 'gachaportRepo', 'innohackRepo', 'locaiRepo', 'teamBrainRepo', 'sabagentsRepo', 'firstContributionsPR', 'claudeBulkheadPR', 'unslopAnythingPR']
   const mood = typeof item.mood === 'string' && Object.hasOwn(moods, item.mood) ? item.mood as RiceMood : 'calm'
-  const links = Array.isArray(item.links) ? [...new Set(item.links.filter((id): id is LinkId => typeof id === 'string' && allowed.includes(id as LinkId)))] : []
-  return { text: item.text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim().slice(0, 900), mood, links }
+  const text = item.text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim().slice(0, 900)
+  const links = Array.isArray(item.links) ? [...new Set(item.links.filter((id): id is LinkId => typeof id === 'string' && allowed.includes(id as LinkId)))].slice(0, 3) : []
+  const repoLinks = Array.isArray(item.repoLinks) ? item.repoLinks.flatMap((candidate): RepoLink[] => {
+    if (!candidate || typeof candidate !== 'object') return []
+    const repo = candidate as Record<string, unknown>
+    if (typeof repo.label !== 'string' || typeof repo.href !== 'string' || !text.toLowerCase().includes(repo.label.toLowerCase())) return []
+    try {
+      const url = new URL(repo.href)
+      if (url.protocol !== 'https:' || url.hostname !== 'github.com' || !/^\/Arjun2066\/[A-Za-z0-9_.-]+\/?$/i.test(url.pathname)) return []
+      return [{ label: repo.label.slice(0, 80), href: url.href }]
+    } catch { return [] }
+  }).filter((repo, index, all) => all.findIndex(item => item.href === repo.href) === index).slice(0, Math.max(0, 3 - links.length)) : []
+  return { text, mood, links, repoLinks }
 }
 
 export default function RiceChat({ hidden = false, openSignal = 0, onMood }: { hidden?: boolean; openSignal?: number; onMood?: (mood: RiceMood) => void }) {
@@ -82,7 +100,9 @@ export default function RiceChat({ hidden = false, openSignal = 0, onMood }: { h
   }, [openSignal])
 
   const typeReply = (reply: RiceReply, id: number) => {
-    setTurns(current => [...current, { id, role: 'rice', text: '', mood: reply.mood, links: reply.links, typing: true }])
+    const links = reply.links.slice(0, 3)
+    const repoLinks = reply.repoLinks?.slice(0, Math.max(0, 3 - links.length))
+    setTurns(current => [...current, { id, role: 'rice', text: '', mood: reply.mood, links, repoLinks, typing: true }])
     onMood?.(reply.mood)
     let position = 0
     if (typeTimer.current !== null) window.clearInterval(typeTimer.current)
@@ -149,7 +169,7 @@ export default function RiceChat({ hidden = false, openSignal = 0, onMood }: { h
         {turns.map(turn => <article key={turn.id} className={`rice-chat-turn turn-${turn.role}`}>
           <span className="rice-chat-speaker">{turn.role === 'visitor' ? 'VISITOR' : 'RICE'}{turn.role === 'rice' && turn.mood && <i title={moods[turn.mood].label}>{moods[turn.mood].mark}</i>}</span>
           <p>{turn.text}{turn.typing && <b className="rice-chat-caret" aria-hidden="true">▍</b>}</p>
-          {turn.role === 'rice' && turn.links && turn.links.length > 0 && !turn.typing && <div className="rice-chat-links">{turn.links.map(id => <a href={CHAT_LINKS[id].href} key={id} target={id === 'email' ? undefined : '_blank'} rel={id === 'email' ? undefined : 'noopener noreferrer'}>{CHAT_LINKS[id].label}{id !== 'email' && <span>↗</span>}</a>)}</div>}
+          {turn.role === 'rice' && !turn.typing && ((turn.links?.length ?? 0) > 0 || (turn.repoLinks?.length ?? 0) > 0) && <div className="rice-chat-links">{turn.links?.map(id => <a href={CHAT_LINKS[id].href} key={id} target={id === 'email' ? undefined : '_blank'} rel={id === 'email' ? undefined : 'noopener noreferrer'}>{CHAT_LINKS[id].label}{id !== 'email' && <span>↗</span>}</a>)}{turn.repoLinks?.map(repo => <a href={repo.href} key={repo.href} target="_blank" rel="noopener noreferrer">{repo.label}<span>↗</span></a>)}</div>}
         </article>)}
         {busy && <p className="rice-chat-thinking" role="status">Rice is checking the archive…</p>}
       </div>

@@ -473,5 +473,11 @@
       "pullRequest": "https://github.com/firstcontributions/first-contributions/pull/129187"
     }
   ],
-  "profileOwner": "Arjun2066"
+  "profileOwner": "Arjun2066",
+  "stats": {
+    "publicRepos": 19,
+    "mergedPRs": 3,
+    "openPRs": 4,
+    "generatedAt": "2026-12-09"
+  }
 }
