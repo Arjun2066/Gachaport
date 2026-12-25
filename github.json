@@ -48,7 +48,7 @@
       "primaryLanguage": null,
       "languages": [],
       "stars": 0,
-      "lastPushedAt": "2026-12-24T03:45:15Z",
+      "lastPushedAt": "2026-12-25T03:28:53Z",
       "homepageUrl": "",
       "url": "https://github.com/Arjun2066/Arjun2066",
       "featured": false,
@@ -77,6 +77,19 @@
       "url": "https://github.com/Arjun2066/Backend-guy",
       "featured": false,
       "readme": "#  🎮 Backend Game\n\nThis is a **backend implementation** of the classic multiplayer card game **Raja-Mantri-Chor-Sipahi** using **Node.js** and **Express.js**.  \nThe backend manages **rooms, players, roles, guesses, and scoring**. \n\n**(Successfully tested using Postman ✅✅)**\n\n---\n**(Successfully tested using render ✅✅)**\n```md\nhttps://backend-guy-1.onrender.com/\n```\n\n---\n\n## 🧾Table of Contents\n\n- [Game Rules](#game-rules)     \n- [API Endpoints](#ENDPoints) \n- [Tech Stack](#Tech-Stack)\n- [Collaborations](#Collaborations)\n- [About-Me](#About-Me)\n\n---\n\n## 🔖Game Rules\n\n- 4 players join a room.\n\n- Roles assigned randomly:  \n  - **Raja** – Observer  \n  - **Mantri** – Must guess the Chor  \n  - **Chor** – Avoid getting caught  \n  - **Sipahi** – Waits for result\n  - \n- Default Points:  \n  - Raja: 1000  \n  - Mantri: 800  \n  - Sipahi: 500  \n  - Chor: 0\n    \n- If Mantri guesses the Chor correctly:  \n  - Mantri & Sipahi keep points  \n  - Chor gets 0 points  \n- If Mantri guesses wrong:  \n  - Chor steals points of Mantri & Sipahi  \n\n---\n## 🔚ENDPoints\n|Method|Endpoint|Work|\n|------|--------|----|\n|POST| /room/create|Create a new game room|\n|POST|/room/join| Join an existing room|\n|GET|/room/players/:roomId|All players - See player names only|\n|POST| /room/assign/:roomId| System - Randomly assign roles after 4 players|\n|GET| /role/me/:roomId/:playerId|Individual - See your role only|\n|POST|/guess/:roomId|Mantri - Submit guessed playerId|\n|GET| /result/:roomId| All players - Final roles + points|\n|GET|/leaderboard/:roomId| All players NAMES and Scores in Descending order|\n\n---\n\n## ⚙️Tech-Stack\n\n- Node.js  \n- Express.js  \n- In-memory storage (no database)\n\n---\n\n## 👨‍💻 Collaborations\n For collaboration on backend projects : you can send me a pull request on my REPO 🎯 :\n ```md\n https://github.com/backend-glitch/CHIT_AND_CHAT\n```\n\nIf you like this project:\n\n⭐ Star this repo\n\n🍴 Fork it\n\n---\n## 😁About-Me\n<img src=\"https://gitstar-xcj1.vercel.app/github?user=backend-glitch&emoji=🚀\">\n\n---\nARJUN 💚 BACKEND 🧡 2025\n"
+    },
+    {
+      "name": "Chibi-World",
+      "description": "",
+      "topics": [],
+      "primaryLanguage": null,
+      "languages": [],
+      "stars": 0,
+      "lastPushedAt": "2026-12-25T05:39:27Z",
+      "homepageUrl": "",
+      "url": "https://github.com/Arjun2066/Chibi-World",
+      "featured": false,
+      "readme": "# Chibi-World"
     },
     {
       "name": "clone_x",
@@ -220,7 +233,7 @@
         }
       ],
       "stars": 1,
-      "lastPushedAt": "2026-12-23T11:31:27Z",
+      "lastPushedAt": "2026-12-24T11:33:01Z",
       "homepageUrl": "https://gachaport-tan.vercel.app",
       "url": "https://github.com/Arjun2066/Gachaport",
       "featured": false,
@@ -376,12 +389,12 @@
       "languages": [
         {
           "name": "JavaScript",
-          "bytes": 45107,
+          "bytes": 48647,
           "percentage": 100
         }
       ],
       "stars": 1,
-      "lastPushedAt": "2026-12-23T16:03:21Z",
+      "lastPushedAt": "2026-12-24T17:06:54Z",
       "homepageUrl": "",
       "url": "https://github.com/Arjun2066/Tachebot",
       "featured": false,
@@ -518,9 +531,9 @@
   ],
   "profileOwner": "Arjun2066",
   "stats": {
-    "publicRepos": 21,
-    "mergedPRs": 17,
-    "openPRs": 4,
-    "generatedAt": "2026-12-24"
+    "publicRepos": 22,
+    "mergedPRs": 19,
+    "openPRs": 3,
+    "generatedAt": "2026-12-25"
   }
 }
