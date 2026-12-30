@@ -48,11 +48,40 @@
       "primaryLanguage": null,
       "languages": [],
       "stars": 0,
-      "lastPushedAt": "2026-12-29T05:00:31Z",
+      "lastPushedAt": "2026-12-30T07:27:15Z",
       "homepageUrl": "",
       "url": "https://github.com/Arjun2066/Arjun2066",
       "featured": false,
       "readme": "<!-- <h1 align=\"center\">ARJUN VERMA</h1>\n<h3 align=\"center\">CS Student • Web Developer • Backend Learner</h3> -->\n<p align=\"center\">\n  <img\n    src=\"https://capsule-render.vercel.app/api?type=shark&color=0:1E90FF,100:8A2BE2&height=200&section=header&text=Arjun%20Verma&fontWeight=300&fontSize=50&fontColor=ffffff&fontAlignY=45&descSize=18&descAlignY=65&animation=twinkling\"\n    width=\"100%\"\n    alt=\"Arjun Verma\"\n  />\n</p>\n\n\n\n<p align=\"center\">\n  <img src=\"arjun-verma-github-banner.svg\"\n       alt=\"Arjun Verma - Software Developer\"\n       width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <img src=\"https://chibi-world-sand.vercel.app/api/chibi?char=coder&theme=transparent&ledge=line&speed=normal&text=Happy\" width=\"175\" alt=\"Coder Chibi\" />\n  <img src=\"https://chibi-world-sand.vercel.app/api/chibi?char=gamer&theme=transparent&ledge=line&speed=normal&text=New\" width=\"175\" alt=\"Gamer Chibi\" />\n  <img src=\"https://chibi-world-sand.vercel.app/api/chibi?char=cozy&theme=transparent&ledge=line&speed=normal&text=Year\" width=\"175\" alt=\"Cozy Chibi\" />\n  <img src=\"https://chibi-world-sand.vercel.app/api/chibi?char=mascot&theme=transparent&ledge=line&speed=normal&text=2027\" width=\"175\" alt=\"Mascot Chibi\" />\n</p>\n\n[![Arjun2066's GitHub stats](https://gitshine.com/card/Arjun2066)](https://gitshine.com/stats/Arjun2066)\n\n <a href=\"https://neomjs.com/badges/arjun2066-221595948/\">\n  <img src=\"https://neomjs.com/badges/arjun2066-221595948/card.svg\" alt=\"Neo.mjs Contributor Card\"/>\n</a>\n\n<a href=\"https://neomjs.com/badges/arjun2066-221595948/\">\n  <img src=\"https://neomjs.com/badges/arjun2066-221595948/plate.svg\" alt=\"Neo.mjs Contributor Plate\"/>\n</a>\n\n<a href=\"https://neomjs.com/badges/arjun2066-221595948/\">\n  <img src=\"https://neomjs.com/badges/arjun2066-221595948/medal.svg\" alt=\"Neo.mjs Contributor Medal\"/>\n</a>\n\n<!-- 2. One-line tagline + 3 key badges -->\n\n<p align=\"center\">\n  <img\n    src=\"https://github-stats-extended.vercel.app/api?username=Arjun2066&show_icons=true&theme=dark\"\n    alt=\"GitHub Stats\"\n    height=\"260\"\n  />\n  <img\n    src=\"https://raw.githubusercontent.com/Arjun2066/Arjun2066/main/chibi-banner%20(1).gif\"\n    alt=\"Animated Chibi\"\n    height=\"260\"\n  />\n</p>\n\n<p align=\"center\">\n  <img src=\"https://komarev.com/ghpvc/?username=Arjun2066&color=00D9FF&style=for-the-badge\" alt=\"Profile Views\" />\n  <img src=\"https://img.shields.io/badge/Merged_PRs-5%2B-brightgreen?style=for-the-badge\" alt=\"Merged PRs\" />\n  <img src=\"https://img.shields.io/badge/Open_Source-6%2B_repos-blue?style=for-the-badge\" alt=\"Open Source\" />\n  <img src=\"https://img.shields.io/badge/Live_Projects-5%2B-success?style=for-the-badge\" alt=\"Live Projects\" />\n</p>\n\n<!-- 3. \"Currently Building\" line (text, not badge-heavy) -->\n> 🔭 Currently building: **Local RAG with eval harness** · Learning: Rust, LLM systems\n\n\n<p align=\"center\">\n  <img src=\"https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=26&pause=1200&color=FFFFFF&center=true&vCenter=true&width=700&lines=Web+Developer.;Exploring+Backend.;Learning+Rust.\" alt=\"Typing Animation\" />\n</p>\n\n\n\n<br />\n\n<!-- ========================================================== -->\n<!-- CARD 1 — ABOUT ME -->\n<!-- ========================================================== -->\n<div align=\"center\">\n<!--  <img width=\"90%\" src=\"https://github.com/DenverCoder1/github-readme-streak-stats/raw/master/docs/demo/rounded_box.svg\" /> -->\n</div>\n\n<div align=\"center\">\n  <h2>🧑‍💻 About Me</h2>\n  <p>\n    Computer Science student who loves building real-world web applications.<br/>\n    Skilled in <b>Frontend Development</b>, experienced in <b>Databases</b>, and <b>learning Backend</b>.<br/>\n    Passionate about <b>clean code, scalable systems, and APIs</b>.\n  </p>\n</div>\n\n<br/>\n\n<!-- ========================================================== -->\n<!-- CARD 2 — SKILLS -->\n<!-- ========================================================== -->\n<div align=\"center\">\n<!--  <img width=\"90%\" src=\"https://github.com/DenverCoder1/github-readme-streak-stats/raw/master/docs/demo/rounded_box.svg\" /> -->\n</div>\n\n<div align=\"center\">\n  <h2>🛠️ Tech Stack</h2>\n\n  <!-- LANGUAGES -->\n  <h3>Languages</h3>\n  <img src=\"https://skillicons.dev/icons?i=c,cpp,py,java,rust\" />\n\n  <!-- FRONTEND -->\n  <h3>Frontend</h3>\n  <img src=\"https://skillicons.dev/icons?i=html,css,js,ts,tailwind,bootstrap,react\" />\n\n  <!-- BACKEND -->\n  <h3>Backend (Learning)</h3>\n  <img src=\"https://skillicons.dev/icons?i=nodejs,express\" />\n\n  <!-- DATABASES -->\n  <h3>Databases</h3>\n  <img src=\"https://skillicons.dev/icons?i=mysql,mongodb,firebase\" />\n\n  <!-- TOOLS -->\n  <h3>Tools</h3>\n  <img src=\"https://skillicons.dev/icons?i=git,github,windows,vscode\" />\n</div>\n\n<br/>\n\n<!-- ========================================================== -->\n<!-- CARD 3 — STATS -->\n<!-- ========================================================== -->\n<div align=\"center\">\n<!--  <img width=\"90%\" src=\"https://github.com/DenverCoder1/github-readme-streak-stats/raw/master/docs/demo/rounded_box.svg\" /> -->\n</div>\n\n<div align=\"center\">\n  <h2>📊 GitHub Stats</h2>\n\n[![GitHub Streak](https://streak-stats.demolab.com/?user=arjun2066&theme=tokyonight&hide_border=true)](https://git.io/streak-stats)\n\n\n  <br/><br/>\n\n  <img width=\"90%\" src=\"https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=arjun2066&bg_color=black\" alt=\"GitHub Activity Graph\" />\n\n  <div align=\"center\">\n <!-- <img width=\"90%\" src=\"https://github.com/DenverCoder1/github-readme-streak-stats/raw/master/docs/demo/rounded_box.svg\" /> -->\n</div>\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/arjun2066/arjun2066/output/github-snake-dark.svg\" />\n  <source media=\"(prefers-color-scheme: light)\" srcset=\"https://raw.githubusercontent.com/arjun2066/arjun2066/output/github-snake.svg\" />\n  <img alt=\"GitHub Contribution Snake\" src=\"https://raw.githubusercontent.com/arjun2066/arjun2066/output/github-snake.svg\" />\n</picture>\n\n\n<div align=\"center\">\n  <h2>💡 LeetCode Stats</h2"
+    },
+    {
+      "name": "ArjunPortfolio",
+      "description": "My PORTFOLIO !!",
+      "topics": [],
+      "primaryLanguage": "JavaScript",
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 101333,
+          "percentage": 94.39
+        },
+        {
+          "name": "CSS",
+          "bytes": 4583,
+          "percentage": 4.27
+        },
+        {
+          "name": "HTML",
+          "bytes": 1440,
+          "percentage": 1.34
+        }
+      ],
+      "stars": 0,
+      "lastPushedAt": "2026-12-30T06:57:36Z",
+      "homepageUrl": "https://arjun2066.vercel.app",
+      "url": "https://github.com/Arjun2066/ArjunPortfolio",
+      "featured": false,
+      "readme": "# Arjun Verma · Developer Portfolio\n\nA responsive portfolio for Arjun Verma, a B.Tech Computer Science student at VIT Vellore and software developer interested in backend engineering, full-stack applications, and open source.\n\nBuilt with React, Vite, Tailwind CSS, Framer Motion, and AOS.\n\n## Features\n\n- Illustrated hero and About sections with responsive layouts.\n- Technology logos and a categorized skills section.\n- Project cards for deployed applications and work in progress.\n- Open-source contribution cards with PR links, status badges, and a responsive connecting line.\n- Certifications and learning cards with credential links where available.\n- Contact form, social profiles, and a Buy Me a Coffee link.\n- Scroll animations, hover transitions, and mobile navigation.\n\n## Getting started\n\nUse Node.js 24 LTS and npm.\n\n```bash\ngit clone https://github.com/Arjun2066/ArjunPortfolio.git\ncd ArjunPortfolio\nnpm ci\nnpm run dev\n```\n\nOpen the local URL printed by Vite.\n\n### Commands\n\n| Command | Description |\n| --- | --- |\n| `npm run dev` | Start the development server |\n| `npm run build` | Generate the production site in `dist/` |\n| `npm run preview` | Preview the production build locally |\n| `npm run lint` | Run ESLint |\n\n## Project structure\n\n```text\nsrc/\n  assets/              Illustrations and technology logos\n  components/          Portfolio sections and navigation\n  data/portfolioData.js  Profile, projects, contributions, and credentials\n  App.jsx              Page composition\n  index.css            Global styles and Tailwind configuration\n  main.jsx             React entry point\npublic/                Static files\n```\n\n## Customization\n\nEdit `src/data/portfolioData.js` to update profile information, projects, PR descriptions and statuses, and learning credentials. The logo row is defined in `src/components/About.jsx`.\n\nOptional Vite environment variables can be added to a local `.env.local` file.\n\n| Variable | Purpose |\n| --- | --- |\n| `VITE_CONTACT_EMAIL` | Override the contact email |\n| `VITE_GITHUB_URL` | Override the GitHub profile URL |\n| `VITE_LINKEDIN_URL` | Override the LinkedIn profile URL |\n| `VITE_RESUME_URL` | Show a resume download link when a URL is provided |\n| `VITE_EMAILJS_SERVICE_ID` | EmailJS service ID |\n| `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template ID |\n| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key |\n\nWithout EmailJS configuration, the contact form opens a prefilled email in the visitor’s email client. To send through EmailJS, configure all three EmailJS variables and set the recipient in your EmailJS template. Vite exposes `VITE_` variables to the browser, so never put private credentials in them.\n\n## Deploy on Vercel\n\n1. Import [ArjunPortfolio](https://github.com/Arjun2066/ArjunPortfolio) into [Vercel](https://vercel.com/new/import).\n2. Select the Vite framework preset.\n3. Set the build command to `npm run build` and output directory to `dist`.\n4. Add any optional environment variables and deploy.\n\nWith the GitHub integration connected, pushes to the production branch trigger deployments.\n\n## Links\n\n- [GitHub](https://github.com/Arjun2066)\n- [LinkedIn](https://www.linkedin.com/in/arjun-verma-1a0120387/)\n- [LeetCode](https://leetcode.com/u/Arjunverma07/)\n- [Buy Me a Coffee](https://buymeacoffee.com/vineetaarjv)\n"
     },
     {
       "name": "Backend-guy",
@@ -86,13 +115,13 @@
       "languages": [
         {
           "name": "HTML",
-          "bytes": 57923,
-          "percentage": 65.22
+          "bytes": 57839,
+          "percentage": 65.19
         },
         {
           "name": "CSS",
           "bytes": 30018,
-          "percentage": 33.8
+          "percentage": 33.83
         },
         {
           "name": "JavaScript",
@@ -101,7 +130,7 @@
         }
       ],
       "stars": 0,
-      "lastPushedAt": "2026-01-09T13:53:31Z",
+      "lastPushedAt": "2026-12-29T16:12:55Z",
       "homepageUrl": "",
       "url": "https://github.com/Arjun2066/clone_x",
       "featured": false,
@@ -220,7 +249,7 @@
         }
       ],
       "stars": 1,
-      "lastPushedAt": "2026-12-28T13:13:19Z",
+      "lastPushedAt": "2026-12-29T12:38:28Z",
       "homepageUrl": "https://gachaport-tan.vercel.app",
       "url": "https://github.com/Arjun2066/Gachaport",
       "featured": false,
@@ -518,9 +547,9 @@
   ],
   "profileOwner": "Arjun2066",
   "stats": {
-    "publicRepos": 21,
-    "mergedPRs": 21,
-    "openPRs": 5,
-    "generatedAt": "2026-12-29"
+    "publicRepos": 22,
+    "mergedPRs": 23,
+    "openPRs": 3,
+    "generatedAt": "2026-12-30"
   }
 }
