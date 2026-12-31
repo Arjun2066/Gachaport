@@ -48,7 +48,7 @@
       "primaryLanguage": null,
       "languages": [],
       "stars": 0,
-      "lastPushedAt": "2026-12-30T07:27:15Z",
+      "lastPushedAt": "2026-12-31T03:55:58Z",
       "homepageUrl": "",
       "url": "https://github.com/Arjun2066/Arjun2066",
       "featured": false,
@@ -62,22 +62,22 @@
       "languages": [
         {
           "name": "JavaScript",
-          "bytes": 101333,
-          "percentage": 94.39
+          "bytes": 105681,
+          "percentage": 94.02
         },
         {
           "name": "CSS",
-          "bytes": 4583,
-          "percentage": 4.27
+          "bytes": 5286,
+          "percentage": 4.7
         },
         {
           "name": "HTML",
           "bytes": 1440,
-          "percentage": 1.34
+          "percentage": 1.28
         }
       ],
       "stars": 0,
-      "lastPushedAt": "2026-12-30T06:57:36Z",
+      "lastPushedAt": "2026-12-31T10:45:50Z",
       "homepageUrl": "https://arjun2066.vercel.app",
       "url": "https://github.com/Arjun2066/ArjunPortfolio",
       "featured": false,
@@ -249,7 +249,7 @@
         }
       ],
       "stars": 1,
-      "lastPushedAt": "2026-12-29T12:38:28Z",
+      "lastPushedAt": "2026-12-30T11:55:57Z",
       "homepageUrl": "https://gachaport-tan.vercel.app",
       "url": "https://github.com/Arjun2066/Gachaport",
       "featured": false,
@@ -405,12 +405,12 @@
       "languages": [
         {
           "name": "JavaScript",
-          "bytes": 53888,
+          "bytes": 58209,
           "percentage": 100
         }
       ],
       "stars": 1,
-      "lastPushedAt": "2026-12-27T17:35:39Z",
+      "lastPushedAt": "2026-12-30T14:17:47Z",
       "homepageUrl": "",
       "url": "https://github.com/Arjun2066/Tachebot",
       "featured": false,
@@ -548,8 +548,8 @@
   "profileOwner": "Arjun2066",
   "stats": {
     "publicRepos": 22,
-    "mergedPRs": 23,
+    "mergedPRs": 24,
     "openPRs": 3,
-    "generatedAt": "2026-12-30"
+    "generatedAt": "2026-12-31"
   }
 }
